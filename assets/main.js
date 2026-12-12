@@ -266,22 +266,7 @@
   /* ---------- About: career arc ---------- */
   if ($('.arc')) {
     gsap.from('#arcFill', { scaleY: 0, ease: 'none', scrollTrigger: { trigger: '.arc', start: 'top 70%', end: 'bottom 65%', scrub: 0.3 } });
-    gsap.from('.arc__meter i', { scaleX: 0, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: '.arc__meter', start: 'top 90%', once: true } });
-    const sp = $('.arc__rank path');
-    const len = sp.getTotalLength();
-    gsap.set(sp, { strokeDasharray: len, strokeDashoffset: len });
-    gsap.to(sp, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut', scrollTrigger: { trigger: '.arc__rank', start: 'top 90%', once: true } });
   }
-
-  /* ---------- Stat counters (final values stay in the DOM until they animate) ---------- */
-  $$('[data-count]').forEach(el => {
-    const end = +el.dataset.count;
-    const o = { v: +(el.dataset.from || 0) };
-    ScrollTrigger.create({
-      trigger: el, start: 'top 90%', once: true,
-      onEnter: () => gsap.to(o, { v: end, duration: 1.8, ease: 'power3.out', onUpdate: () => { el.textContent = Math.round(o.v); } }),
-    });
-  });
 
   /* ---------- Timeline line draws with scroll ---------- */
   gsap.to('#timelineFill', {

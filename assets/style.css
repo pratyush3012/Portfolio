@@ -470,6 +470,15 @@ em { font-style: italic; }
 .about__text { position: sticky; top: 110px; }
 @media (max-width: 860px) { .about__grid { grid-template-columns: 1fr; } .about__text { position: static; } }
 
+.arc__chips { margin-top: 14px; }
+.arc__serp { display: grid; gap: 8px; }
+.arc__result { display: grid; gap: 6px; padding: 12px 14px; border-radius: 12px; background: rgba(243,237,226,.04); border: 1px solid var(--line); }
+.arc__result i { display: block; height: 6px; border-radius: 4px; background: rgba(243,237,226,.1); }
+.arc__result i.s { width: 55%; }
+.arc__result b { font-weight: 600; font-size: 14px; color: var(--cream); }
+.arc__result--top { border-color: rgba(255,90,31,.5); background: rgba(255,90,31,.07); }
+.arc__result--top b::before { content: "★ "; color: var(--accent); }
+
 /* no orphan words */
 h1, h2, h3, .about__statement, .modal__title, .article h4 { text-wrap: balance; }
 p, li { text-wrap: pretty; }

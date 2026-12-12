@@ -34,7 +34,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
   /* ---------- Rotating word in hero ---------- */
-  const words = ['website copy', 'Amazon A+ content', 'Reel scripts', 'push notifications', 'SEO blogs', 'WhatsApp campaigns'];
+  const words = ['SEO pages', 'A+ listings', 'push hooks', 'Reel scripts', 'product pages', 'WhatsApp campaigns'];
   const rot = $('#rotator');
   let wi = 0;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -67,19 +67,83 @@
     setTimeout(() => { mail.classList.remove('copied'); mailLabel.textContent = 'Click to copy email'; }, 2200);
   });
 
-  /* ---------- Contact form → WhatsApp ---------- */
+  /* ---------- Contact form → email or WhatsApp ---------- */
   const form = $('#contactForm');
   form.addEventListener('submit', e => {
     e.preventDefault();
+    const via = (e.submitter && e.submitter.value) || 'email';
     const name = $('#fname').value.trim();
     const email = $('#femail').value.trim();
     const msg = $('#fmsg').value.trim();
-    const text = encodeURIComponent(`Hello Pratyush,\n\nName: ${name}\nEmail: ${email}\n\n${msg}`);
-    window.open(`https://wa.me/919599071825?text=${text}`, '_blank', 'noopener');
-    const label = $('#sendBtn span');
-    label.textContent = 'Opening WhatsApp ✓';
-    setTimeout(() => { label.textContent = 'Send via WhatsApp'; form.reset(); }, 2600);
+    const body = `Hello Pratyush,\n\n${msg}\n\n— ${name} (${email})`;
+    if (via === 'whatsapp') {
+      window.open(`https://wa.me/919599071825?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
+    } else {
+      location.href = `mailto:pratyushsharma1209@gmail.com?subject=${encodeURIComponent(`Brief from ${name}`)}&body=${encodeURIComponent(body)}`;
+    }
+    const btn = via === 'whatsapp' ? $('#sendWa span') : $('#sendEmail span');
+    const old = btn.textContent;
+    btn.textContent = via === 'whatsapp' ? 'Opening WhatsApp ✓' : 'Opening email ✓';
+    setTimeout(() => { btn.textContent = old; }, 2600);
   });
+
+  /* ---------- Case study modal ---------- */
+  const CASES = {
+    seo: {
+      kicker: 'Cura · SEO',
+      title: 'Page three to top five on Google',
+      rows: [
+        ['The brief', "Cura's website sat at #23 on Google search, too low for people to find the brand when they searched for Ayurvedic wellness products."],
+        ['What I did', 'Took ownership of SEO end to end: keyword research, on-page optimization, and steady updates to website and product page copy, written for readers first and search engines second.'],
+        ['The result', 'The site climbed from #23 to #4 on Google search.'],
+      ],
+      chips: ['Keyword research', 'On-page SEO', 'Website copy', 'Product pages'],
+    },
+    health: {
+      kicker: 'Cura · Product launch',
+      title: 'Health+: from brief to launch',
+      rows: [
+        ['The brief', "Launch Cura's Health+ product range with one consistent voice across every place a customer would meet it."],
+        ['What I did', 'Wrote all of it end to end: product copy, website pages, Amazon A+ content and video scripts.'],
+        ['Why it matters', 'One writer across the whole range meant the story on the website, the Amazon listing and the videos stayed the same story.'],
+      ],
+      chips: ['Amazon A+ content', 'Product copy', 'Website pages', 'Video scripts'],
+    },
+    crm: {
+      kicker: 'Horocosmo · CRM',
+      title: '1M+ screens, written like a nudge',
+      rows: [
+        ['The brief', 'Keep users of Horocosmo and Astro Arun Pandit coming back, across WhatsApp, SMS and push.'],
+        ['What I did', 'Wrote and edited audience-specific campaign copy, owned push copy for 300K+ users, and coordinated scheduling and segmentation to improve open and click-through rates.'],
+        ['The result', 'Campaigns reached 1M+ customer touchpoints, and lifecycle content helped grow monthly recharge revenue from about ₹1.5–2L to nearly ₹3L.'],
+      ],
+      chips: ['CleverTap', 'Netcore', 'Branch', 'Segmentation'],
+    },
+    wancry: {
+      kicker: 'Personal project · AI',
+      title: 'Wancry AI: my own workflow sidekick',
+      rows: [
+        ['The idea', 'A writer spends a lot of time on work that is not writing. I wanted an assistant to take some of that off my plate.'],
+        ['What I built', 'Designed and developed an AI-powered personal assistant for workflow automation, productivity and task management.'],
+        ['Why it matters', 'I use AI writing and research tools every day, and building one taught me where they help and where a human writer still has to step in.'],
+      ],
+      chips: ['AI tools', 'Automation', 'Productivity'],
+    },
+  };
+  const modal = $('#caseModal');
+  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  $$('.case__open').forEach(btn => btn.addEventListener('click', () => {
+    const c = CASES[btn.dataset.case];
+    $('#caseKicker').textContent = c.kicker;
+    $('#caseTitle').textContent = c.title;
+    $('#caseBody').innerHTML =
+      c.rows.map(([h, t]) => `<div class="modal__row"><h4>${esc(h)}</h4><p>${esc(t)}</p></div>`).join('') +
+      `<ul class="chips">${c.chips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    modal.showModal();
+    lenis && lenis.stop();
+  }));
+  modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-close]')) modal.close(); });
+  modal.addEventListener('close', () => { lenis && lenis.start(); });
 
   /* ---------- Spotlight on case cards ---------- */
   $$('.case').forEach(card => {
@@ -199,16 +263,13 @@
     },
   });
 
-  /* ---------- Stat counters ---------- */
+  /* ---------- Stat counters (final values stay in the DOM until they animate) ---------- */
   $$('[data-count]').forEach(el => {
     const end = +el.dataset.count;
-    const start = end === 4 ? 23 : 0;
-    const o = { v: start };
-    el.textContent = start;
-    gsap.to(o, {
-      v: end, duration: 1.8, ease: 'power3.out',
-      scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-      onUpdate: () => { el.textContent = Math.round(o.v); },
+    const o = { v: +(el.dataset.from || 0) };
+    ScrollTrigger.create({
+      trigger: el, start: 'top 90%', once: true,
+      onEnter: () => gsap.to(o, { v: end, duration: 1.8, ease: 'power3.out', onUpdate: () => { el.textContent = Math.round(o.v); } }),
     });
   });
 

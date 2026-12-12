@@ -1,4 +1,4 @@
-/* Pratyush Sharma — portfolio interactions */
+/* Pratyush Sharma portfolio interactions */
 (() => {
   'use strict';
 
@@ -75,7 +75,7 @@
     const name = $('#fname').value.trim();
     const email = $('#femail').value.trim();
     const msg = $('#fmsg').value.trim();
-    const body = `Hello Pratyush,\n\n${msg}\n\n— ${name} (${email})`;
+    const body = `Hello Pratyush,\n\n${msg}\n\nRegards,\n${name} (${email})`;
     if (via === 'whatsapp') {
       window.open(`https://wa.me/919599071825?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
     } else {
@@ -115,7 +115,7 @@
       rows: [
         ['The brief', 'Keep users of Horocosmo and Astro Arun Pandit coming back, across WhatsApp, SMS and push.'],
         ['What I did', 'Wrote and edited audience-specific campaign copy, owned push copy for 300K+ users, and coordinated scheduling and segmentation to improve open and click-through rates.'],
-        ['The result', 'Campaigns reached 1M+ customer touchpoints, and lifecycle content helped grow monthly recharge revenue from about ₹1.5–2L to nearly ₹3L.'],
+        ['The result', 'Campaigns reached 1M+ customer touchpoints, and lifecycle content helped grow monthly recharge revenue from about ₹1.5 to 2 lakh to nearly ₹3 lakh.'],
       ],
       chips: ['CleverTap', 'Netcore', 'Branch', 'Segmentation'],
     },
@@ -186,7 +186,7 @@
      ========================================================= */
   gsap.registerPlugin(ScrollTrigger);
 
-  // Smooth scroll on desktop pointers only — native on touch keeps it fast.
+  // Smooth scroll on desktop pointers only. Native on touch keeps it fast.
   if (window.Lenis && matchMedia('(pointer: fine)').matches) {
     lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1 });
     lenis.on('scroll', ScrollTrigger.update);

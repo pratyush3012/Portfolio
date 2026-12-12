@@ -197,7 +197,7 @@
       const target = id === '#top' ? 0 : $(id);
       if (target === null) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: id === '#top' ? 0 : -20, duration: 1.4 });
+      lenis.scrollTo(target, { offset: id === '#top' ? 0 : -20, duration: 1.1 });
     }));
   }
 
@@ -245,9 +245,9 @@
 
   /* ---------- Generic reveals ---------- */
   ScrollTrigger.batch('.reveal', {
-    start: 'top 88%',
+    start: 'top 96%',
     once: true,
-    onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, stagger: 0.08, ease: 'expo.out', overwrite: true }),
+    onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 0.7, stagger: 0.05, ease: 'power3.out', overwrite: true }),
   });
 
   /* ---------- About statement: words light up as you scroll ---------- */

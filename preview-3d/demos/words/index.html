@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Demo 3 · Big moving words · Pratyush Sharma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" />
+<style>
+:root{--ink:#0d0c0a;--ink2:#15130f;--cream:#f3ede2;--cream2:#cfc7b8;--mute:#8d8678;--accent:#ff5a1f;--line:rgba(243,237,226,.12);--line2:rgba(243,237,226,.2);
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{overflow-x:clip}a{color:inherit}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.top{position:fixed;inset:16px 16px auto 16px;z-index:70;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+.top a,.top span{pointer-events:auto;padding:9px 14px;border-radius:999px}
+.top a{text-decoration:none;border:1px solid var(--line2);background:rgba(21,19,15,.7);backdrop-filter:blur(10px);color:var(--cream2)}
+.top span{background:var(--accent);color:var(--ink);font-weight:500}
+.top b{font-weight:inherit}
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:71}
+
+.big{font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.82}
+.line{display:block;overflow:hidden;padding:.04em .02em .02em}
+.w{display:inline-block;white-space:nowrap}
+.c{display:inline-block;will-change:transform}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.ser{font-family:var(--serif);font-weight:400;font-style:italic;text-transform:none;letter-spacing:-.01em}
+.or{color:var(--accent)}
+
+/* 1 intro */
+.s1{height:100svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+.s1 .big{font-size:clamp(64px,15vw,250px)}
+.s1 .l2{color:transparent;-webkit-text-stroke:2px var(--cream);letter-spacing:-.01em}
+.s1 .hint{position:absolute;bottom:34px;left:0;right:0}
+
+/* 2 desks */
+.s2{padding:12vh 0 16vh;overflow:hidden;position:relative}
+.s2 .head{padding:0 clamp(20px,5vw,80px) 6vh;display:flex;justify-content:space-between;align-items:end;gap:20px}
+.s2 .head h2{margin:0;font-size:clamp(30px,4.4vw,64px);font-weight:400;font-family:var(--serif);line-height:1}
+.row{position:relative;border-top:1px solid var(--line);padding:2.2vh 0 1.4vh}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .meta{display:flex;gap:14px;padding:0 clamp(20px,5vw,80px);margin-bottom:.6vh}
+.row .meta b{color:var(--cream);font-weight:500}
+.track{display:flex;white-space:nowrap;will-change:transform}
+.track span{font-weight:900;text-transform:uppercase;font-size:clamp(70px,13vw,210px);letter-spacing:-.05em;line-height:.9;padding-right:.35em}
+.track .o{color:transparent;-webkit-text-stroke:1.5px rgba(243,237,226,.55);letter-spacing:-.01em}
+.track .f{color:var(--cream)}
+.track .a{color:var(--accent)}
+
+/* 3 attention */
+.s3{height:100svh;position:relative;overflow:hidden;display:grid;place-items:center}
+.s3 .pre{position:absolute;top:22vh;left:0;right:0;text-align:center;font-size:clamp(34px,5vw,80px)}
+.att{font-size:15vw;white-space:nowrap;position:relative}
+.att .c{color:transparent;-webkit-text-stroke:2px rgba(243,237,226,.6)}
+.s3 .sub{position:absolute;bottom:16vh;left:0;right:0;text-align:center;color:var(--cream2);font-size:clamp(16px,1.4vw,20px)}
+
+/* 4 rank */
+.s4{height:100svh;background:var(--accent);color:var(--ink);position:relative;overflow:hidden;display:grid;place-items:center}
+.s4 .mono{color:rgba(13,12,10,.7);position:absolute;top:13vh;left:0;right:0;text-align:center}
+.rank{display:flex;align-items:flex-start;font-weight:900;letter-spacing:-.06em;line-height:.8;font-size:clamp(180px,42vw,640px)}
+.rank .hash{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:0;font-size:.55em;margin-right:.04em;margin-top:.08em}
+.reel{height:.8em;overflow:hidden}
+.reel div{will-change:transform}
+.reel b{display:block;height:1em;line-height:.8;font-weight:900}
+.s4 .cap{position:absolute;bottom:12vh;left:0;right:0;text-align:center;font-size:clamp(28px,4vw,64px);font-family:var(--serif);font-style:italic}
+.s4 .cap .c{opacity:0}
+
+/* 5 million */
+.s5{height:100svh;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;padding:0 20px}
+.mil{font-size:clamp(64px,15vw,250px);font-variant-numeric:tabular-nums}
+.mil .plus{color:var(--accent)}
+.s5 .say{max-width:16ch;margin:4vh auto 0;font-size:clamp(30px,4.6vw,72px);font-weight:700;letter-spacing:-.03em;line-height:1.02}
+.s5 .say .w{color:rgba(243,237,226,.16);margin-right:.22em}
+.s5 .mono{margin-top:4vh}
+
+/* 6 revenue */
+.s6{height:100svh;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center}
+.s6 .old{position:relative;display:inline-block;font-size:clamp(44px,8vw,130px);color:var(--mute);font-weight:800;letter-spacing:-.04em}
+.s6 .old i{position:absolute;left:-4%;right:-4%;top:52%;height:.09em;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);border-radius:9px}
+.s6 .new{display:block;font-size:clamp(84px,19vw,320px);color:var(--cream);margin-top:2vh}
+.s6 .new em{display:block;font-size:.62em;margin-top:.06em;font-family:var(--serif);font-weight:400;font-style:italic;color:var(--accent);letter-spacing:-.02em;text-transform:none}
+.s6 .mono{position:absolute;bottom:13vh;left:0;right:0}
+
+/* outro */
+.out{min-height:100svh;display:grid;place-items:center;text-align:center;padding:14vh 20px}
+.out .big{font-size:clamp(60px,12.5vw,210px)}
+.out .ser{color:var(--accent);font-weight:400}
+.out nav{margin-top:7vh;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.out nav a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:12px 18px;border-radius:999px;border:1px solid var(--line2)}
+.out nav a.go{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+
+@media (max-width:760px){
+  .top{font-size:10px;inset:14px 14px auto 14px}.top a,.top span{padding:7px 11px}.top .full{display:none}
+  .s1 .big{font-size:16vw}.s1 .l2{-webkit-text-stroke:1.4px var(--cream)}
+  .att .c{-webkit-text-stroke:1.2px rgba(243,237,226,.6)}
+  .s2 .head{flex-direction:column;align-items:flex-start}
+  .track .o{-webkit-text-stroke:1px rgba(243,237,226,.55)}
+}
+</style>
+</head>
+<body>
+<div class="prog"></div>
+<div class="top"><a href="../../">Back<b class="full"> to preview</b></a><span>Demo 3 of 3<b class="full"> · Big moving words</b></span></div>
+
+<main id="smooth">
+  <section class="s1" id="s1">
+    <div>
+      <span class="line big skew l1" data-split>Three years.</span>
+      <span class="line big skew l2" data-split>Four desks.</span>
+    </div>
+    <p class="mono hint">Scroll slowly</p>
+  </section>
+
+  <section class="s2" id="s2">
+    <div class="head"><h2>Every desk taught me <em class="or">one thing.</em></h2><p class="mono">2023 to now</p></div>
+    <div class="row" data-dir="1"><div class="meta mono"><b>Sportskeeda</b> Oct 2023 to Jan 2025 · Speed</div><div class="track"></div></div>
+    <div class="row" data-dir="-1"><div class="meta mono"><b>Collegedunia</b> Feb 2025 to Mar 2026 · Accuracy</div><div class="track"></div></div>
+    <div class="row" data-dir="1"><div class="meta mono"><b>Horocosmo</b> Apr 2026 to Sep 2026 · Retention</div><div class="track"></div></div>
+    <div class="row" data-dir="-1"><div class="meta mono"><b>Cura</b> Sep 2026 to Dec 2026 · Search</div><div class="track"></div></div>
+  </section>
+
+  <section class="s3" id="s3">
+    <p class="pre ser" data-split>One obsession.</p>
+    <div class="att big" id="att" data-split>Attention</div>
+    <p class="sub">The thing every line I write is fighting for.</p>
+  </section>
+
+  <section class="s4" id="s4">
+    <p class="mono">Cura · Google rank</p>
+    <div class="rank skew"><span class="hash">#</span><div class="reel"><div id="reel"></div></div></div>
+    <p class="cap" data-split>Page three to top five.</p>
+  </section>
+
+  <section class="s5" id="s5">
+    <div>
+      <div class="mil big skew"><span id="mil">0</span><span class="plus">+</span></div>
+      <p class="say" id="say">messages people didn't instantly swipe away.</p>
+      <p class="mono">WhatsApp, SMS and push · Horocosmo</p>
+    </div>
+  </section>
+
+  <section class="s6" id="s6">
+    <div>
+      <span class="old">₹1.5 to 2 lakh<i></i></span>
+      <span class="new big skew">₹3 lakh <em>a month.</em></span>
+    </div>
+    <p class="mono">Monthly recharge revenue, grown with lifecycle copy</p>
+  </section>
+
+  <section class="out" id="out">
+    <div>
+      <span class="line big skew" data-split>Copy that</span>
+      <span class="line big skew" data-split>moved the</span>
+      <span class="line big ser skew" data-split>needle.</span>
+      <nav><a class="go" href="../../">Back to preview</a><a href="../screens/">See demo 2</a><a href="../desk/">See demo 1</a></nav>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../../assets/vendor/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+// split text into words and letters
+$$('[data-split]').forEach(el => {
+  const words = el.textContent.trim().split(/\s+/);
+  el.innerHTML = words.map(w => '<span class="w">' + [...w].map(ch => '<span class="c">' + ch + '</span>').join('') + '</span>').join(' ');
+});
+$('#say').innerHTML = $('#say').textContent.split(' ').map(w => '<span class="w">' + w + '</span>').join('');
+
+// desk rows
+const desks = [['SPEED', 'NHL NEWS', 'DEADLINES'], ['ACCURACY', 'FACT CHECKED', 'DATA'], ['RETENTION', '1M+ NUDGES', 'PUSH'], ['SEARCH', '#23 TO #4', 'HEALTH+']];
+$$('.row').forEach((row, i) => {
+  const t = $('.track', row), cls = ['f', 'o', 'a', 'o'];
+  let html = '';
+  for (let k = 0; k < 4; k++) desks[i].forEach((w, j) => { html += '<span class="' + (j === 0 ? (i % 2 ? 'a' : 'f') : 'o') + '">' + w + '</span>'; });
+  t.innerHTML = html;
+});
+
+// number reel 23 down to 4
+const reel = $('#reel');
+for (let n = 23; n >= 4; n--) reel.insertAdjacentHTML('beforeend', '<b>' + n + '</b>');
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce) {
+  $$('.att .c').forEach(c => { c.style.color = 'var(--accent)'; c.style.webkitTextStroke = '0'; });
+  $('#mil').textContent = '1,000,000';
+  $$('.s5 .say .w, .s4 .cap .c').forEach(w => { w.style.color = ''; w.style.opacity = 1; });
+  reel.style.transform = 'translateY(-95%)';
+} else {
+  const lenis = new Lenis({ lerp: 0.09 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+
+  gsap.to('.prog', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
+
+  // skew with scroll speed
+  const sk = gsap.quickTo('.skew', 'skewY', { duration: 0.5, ease: 'power3' });
+  ScrollTrigger.create({ onUpdate: s => sk(gsap.utils.clamp(-7, 7, s.getVelocity() / -260)) });
+
+  // 1 intro: letters rise in on load, then scroll pulls them apart vertically
+  gsap.from('.l1 .c', { yPercent: 115, rotate: 8, duration: 1.1, ease: 'expo.out', stagger: 0.035, delay: 0.2 });
+  gsap.from('.l2 .c', { yPercent: 115, rotate: 8, duration: 1.1, ease: 'expo.out', stagger: 0.035, delay: 0.55 });
+  gsap.timeline({ scrollTrigger: { trigger: '#s1', start: 'top top', end: 'bottom top', scrub: true } })
+    .to('.l1', { xPercent: -18, ease: 'none' }, 0).to('.l2', { xPercent: 18, ease: 'none' }, 0)
+    .to('.l2', { color: '#f3ede2', ease: 'none', duration: 0.5 }, 0);
+
+  // 2 desk rows run in opposite directions
+  $$('.row').forEach(row => {
+    const d = +row.dataset.dir, t = $('.track', row);
+    gsap.fromTo(t, { xPercent: d > 0 ? 0 : -40 }, { xPercent: d > 0 ? -40 : 0, ease: 'none', scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+  gsap.from('.s2 .head h2', { yPercent: 60, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.s2', start: 'top 75%' } });
+
+  // 3 ATTENTION: grows, lights up letter by letter, then the camera dives into the orange O
+  const att = $('#att'), cs = $$('.c', att), O = cs[7];
+  const fitAtt = () => { gsap.set(att, { scale: 1 }); const w = att.offsetWidth; return Math.min(1, innerWidth * 0.9 / w); };
+  let base = fitAtt();
+  const origin = () => { const a = att.getBoundingClientRect(), o = O.getBoundingClientRect(), sc = a.width / att.offsetWidth; return ((o.left - a.left) / sc + O.offsetWidth * 0.11) + 'px ' + ((o.top - a.top) / sc + O.offsetHeight * 0.5) + 'px'; };
+  gsap.timeline({ scrollTrigger: { trigger: '#s3', start: 'top top', end: '+=320%', pin: true, scrub: 1, invalidateOnRefresh: true, onRefresh: () => { base = fitAtt(); } } })
+    .from('.s3 .pre .c', { yPercent: 100, opacity: 0, stagger: 0.02, duration: 0.3, ease: 'power3.out' }, 0)
+    .fromTo(att, { scale: () => base * 0.3, opacity: 0 }, { scale: () => base, opacity: 1, duration: 0.9, ease: 'power2.out' }, 0.1)
+    .to(cs, { color: '#f3ede2', webkitTextStroke: '0px rgba(0,0,0,0)', stagger: 0.07, duration: 0.25, ease: 'none' }, 0.6)
+    .to(cs, { color: '#ff5a1f', stagger: 0.07, duration: 0.25, ease: 'none' }, 1.0)
+    .from('.s3 .sub', { opacity: 0, y: 20, duration: 0.3 }, 1.1)
+    .to(['.s3 .pre', '.s3 .sub'], { opacity: 0, duration: 0.2 }, 1.9)
+    .set(att, { transformOrigin: origin }, 2.0)
+    .to(att, { scale: () => base * 90, duration: 1.2, ease: 'power3.in' }, 2.0);
+
+  // 4 rank reel rolls from 23 to 4
+  gsap.timeline({ scrollTrigger: { trigger: '#s4', start: 'top top', end: '+=220%', pin: true, scrub: 1 } })
+    .from('.rank', { scale: 0.7, duration: 0.3 }, 0)
+    .to(reel, { yPercent: -(19 / 20) * 100, duration: 1.4, ease: 'power2.inOut' }, 0.15)
+    .to('.s4 .cap .c', { opacity: 1, stagger: 0.02, duration: 0.15 }, 1.35)
+    .to({}, { duration: 0.4 });
+
+  // 5 million counter and words lighting up
+  const m = { v: 0 }, mil = $('#mil');
+  gsap.timeline({ scrollTrigger: { trigger: '#s5', start: 'top top', end: '+=220%', pin: true, scrub: 1 } })
+    .from('.mil', { scale: 0.6, opacity: 0, duration: 0.3 }, 0)
+    .to(m, { v: 1000000, duration: 1, ease: 'power2.out', onUpdate: () => { mil.textContent = Math.round(m.v).toLocaleString('en-US'); } }, 0)
+    .to('.s5 .say .w', { color: '#f3ede2', stagger: 0.08, duration: 0.1 }, 0.7)
+    .to('.s5 .say .w:nth-child(5), .s5 .say .w:nth-child(6)', { color: '#ff5a1f', duration: 0.1 }, 1.3)
+    .to({}, { duration: 0.3 });
+
+  // 6 old number gets struck, new one slams in
+  gsap.timeline({ scrollTrigger: { trigger: '#s6', start: 'top top', end: '+=200%', pin: true, scrub: 1 } })
+    .from('.s6 .old', { opacity: 0, y: 40, duration: 0.2 }, 0)
+    .to('.s6 .old i', { scaleX: 1, duration: 0.35, ease: 'power2.inOut' }, 0.25)
+    .to('.s6 .old', { scale: 0.8, opacity: 0.45, duration: 0.3 }, 0.6)
+    .from('.s6 .new', { scale: 2.2, opacity: 0, yPercent: -30, duration: 0.45, ease: 'power4.out' }, 0.7)
+    .from('.s6 .mono', { opacity: 0, duration: 0.2 }, 1.1)
+    .to({}, { duration: 0.3 });
+
+  // outro letters rise as you arrive
+  $$('.out .line').forEach((l, i) => gsap.from($$('.c', l), { yPercent: 115, stagger: 0.025, ease: 'expo.out', duration: 1.1, scrollTrigger: { trigger: '.out', start: 'top 60%' }, delay: i * 0.12 }));
+  addEventListener('load', () => ScrollTrigger.refresh());
+  document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+}
+</script>
+</body>
+</html>

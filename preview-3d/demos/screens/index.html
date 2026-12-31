@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Demo 2 · Live screens · Pratyush Sharma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<style>
+:root { --ink:#0d0c0a; --ink2:#15130f; --ink3:#1d1a15; --cream:#f3ede2; --cream2:#cfc7b8; --mute:#8d8678; --accent:#ff5a1f; --green:#3ddc84; --line:rgba(243,237,226,.1); --line2:rgba(243,237,226,.18);
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Inter Tight",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace; }
+*{box-sizing:border-box} html,body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{overflow-x:clip}
+a{color:inherit}
+.top{position:fixed;inset:16px 16px auto 16px;z-index:50;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cream2)}
+.top a{text-decoration:none;border:1px solid var(--line2);padding:9px 14px;border-radius:999px;background:rgba(21,19,15,.7);backdrop-filter:blur(10px)}
+.top b{font-weight:inherit}
+.top span{padding:9px 14px;border-radius:999px;background:var(--accent);color:var(--ink);font-weight:500}
+.intro{min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 24px;position:relative;overflow:hidden}
+.intro::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;background:radial-gradient(closest-side,rgba(255,90,31,.22),transparent);pointer-events:none}
+.intro h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,12vw,180px);line-height:.9;letter-spacing:-.03em;margin:0}
+.intro h1 em{color:var(--accent)}
+.intro p{color:var(--cream2);font-size:18px;margin:26px auto 0;max-width:40ch}
+.hint{margin-top:40px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+
+.story{position:relative}
+.stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;pointer-events:none;perspective:1600px;z-index:1}
+.glow{position:absolute;width:62vmin;height:62vmin;border-radius:50%;background:radial-gradient(closest-side,rgba(255,90,31,.32),transparent);filter:blur(20px)}
+.device{position:relative;width:300px;height:620px;border-radius:46px;background:#0a0908;border:1px solid rgba(243,237,226,.16);box-shadow:0 0 0 10px #1b1915,0 0 0 11px rgba(243,237,226,.14),0 60px 140px -30px rgba(255,90,31,.45),0 40px 90px rgba(0,0,0,.6);transform-style:preserve-3d;will-change:transform,width,height}
+.device::after{content:"";position:absolute;top:12px;left:50%;width:96px;height:26px;margin-left:-48px;border-radius:20px;background:#000;z-index:5;transition:opacity .3s}
+.device.is-laptop::after{opacity:0}
+.screen{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.scr{position:absolute;inset:0;padding:54px 18px 18px;opacity:0}
+.scr1{opacity:1}
+
+/* Screen 1: newsroom */
+.news-top{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.badge{font-family:var(--mono);font-size:10px;letter-spacing:.12em;background:var(--accent);color:var(--ink);padding:4px 8px;border-radius:6px;font-weight:500;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:.35}}
+.news-top b{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--cream2);font-weight:400}
+.deadline{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--cream)}
+.deadline small{display:block;font-size:8.5px;color:var(--mute);letter-spacing:.12em;text-align:right}
+.feed{height:450px;overflow:hidden;position:relative;mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.feed-track{display:grid;gap:12px}
+.story-card{background:var(--ink3);border:1px solid var(--line);border-radius:16px;padding:12px}
+.story-card i{display:block;height:84px;border-radius:10px;margin-bottom:10px;background:linear-gradient(135deg,#2a241c,#3a2a1d 60%,#ff5a1f33)}
+.story-card em{font-family:var(--mono);font-style:normal;font-size:9.5px;letter-spacing:.1em;color:var(--accent)}
+.story-card p{margin:4px 0 0;font-size:14px;line-height:1.3;font-weight:500}
+
+/* Screen 2: lock screen */
+.lock{text-align:center;margin-top:10px}
+.lock .time{font-family:var(--sans);font-weight:600;font-size:64px;letter-spacing:-.03em;line-height:1}
+.lock .date{color:var(--cream2);font-size:13px;margin-top:4px}
+.notes{display:grid;gap:10px;margin-top:26px}
+.note{display:flex;gap:10px;align-items:center;background:rgba(243,237,226,.08);border:1px solid var(--line2);backdrop-filter:blur(10px);border-radius:18px;padding:11px 12px;text-align:left;opacity:0;transform:translateY(30px) scale(.94)}
+.note .ic{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--accent);color:var(--ink);font-size:17px}
+.note .ic.g{background:#1f3a2b;color:var(--green)}
+.note .ic.c{background:var(--cream);color:var(--ink);font-weight:700;font-size:13px}
+.note p{margin:0;font-size:12.5px;line-height:1.3;color:var(--cream2)} .note p b{display:block;color:var(--cream);font-size:13px}
+.note small{margin-left:auto;align-self:flex-start;color:var(--mute);font-size:10px}
+.counter{position:absolute;left:18px;right:18px;bottom:22px;text-align:center}
+.counter b{display:block;font-family:var(--serif);font-weight:400;font-size:52px;line-height:1}
+.counter span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream2)}
+
+/* Screen 3: Google results on a laptop */
+.serp{padding:26px 34px;height:100%;background:#12100d}
+.sbar{display:flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:999px;padding:10px 16px;font-size:14px;color:var(--cream2);max-width:460px}
+.sbar .g{width:22px;height:22px;border-radius:50%;background:var(--cream);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:12px}
+.results{position:relative;margin-top:22px;height:300px}
+.res{position:absolute;left:0;right:110px;height:52px;display:grid;gap:7px;align-content:center;padding:0 14px;border-radius:12px}
+.res i{display:block;height:7px;border-radius:4px;background:rgba(243,237,226,.12)} .res i.t{width:46%;height:9px;background:rgba(243,237,226,.22)} .res i.s{width:70%}
+.res.cura{background:rgba(255,90,31,.1);border:1px solid rgba(255,90,31,.55);z-index:2}
+.res.cura b{font-size:14px;color:var(--cream)} .res.cura b::before{content:"★ ";color:var(--accent)}
+.res.cura span{font-size:12px;color:var(--cream2)}
+.rank{position:absolute;right:0;top:0;text-align:right}
+.rank small{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.rank b{display:block;font-family:var(--serif);font-weight:400;font-size:84px;line-height:.9}
+.pagehint{position:absolute;right:0;bottom:6px;font-family:var(--mono);font-size:10px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+
+/* Steps */
+.steps{position:relative;margin-top:-100svh;z-index:2}
+.step{min-height:100svh;display:flex;align-items:center;padding:0 clamp(24px,7vw,110px)}
+.step .card{max-width:430px;background:rgba(13,12,10,.78);border:1px solid var(--line);backdrop-filter:blur(12px);border-radius:22px;padding:26px 28px}
+.step .k{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.step h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,54px);line-height:1;margin:12px 0 14px;letter-spacing:-.01em}
+.step p{color:var(--cream2);font-size:16.5px;line-height:1.55;margin:0}
+.step p strong{color:var(--cream)}
+.outro{min-height:70svh;display:grid;place-items:center;text-align:center;padding:80px 24px}
+.outro h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7vw,96px);margin:0;line-height:1}
+.outro h2 em{color:var(--accent)}
+.outro p{color:var(--cream2);margin-top:16px}
+@media (min-width:900px){ .stage{justify-items:end;padding-right:9vw} }
+@media (max-width:899px){
+  .stage{align-items:start;padding-top:86px}
+  .device{transform-origin:50% 0}
+  .step{align-items:flex-end;padding-bottom:6vh}
+  .step .card{max-width:none;width:100%;background:rgba(13,12,10,.92)}
+  .stage{z-index:3}
+  .stage::before{content:"";position:absolute;inset:0 0 auto 0;height:84px;background:linear-gradient(#0d0c0a 60%,rgba(13,12,10,0));z-index:-1}
+  .top{font-size:10px;inset:14px 14px auto 14px}
+  .top a,.top b{font-weight:inherit}
+.top span{padding:7px 11px}
+  .top .full{display:none}
+}
+@media (prefers-reduced-motion: reduce){ .badge{animation:none} }
+</style>
+</head>
+<body>
+<div class="top"><a href="../../">Back<b class="full"> to preview</b></a><span>Demo 2 of 3<b class="full"> · Live screens</b></span></div>
+
+<section class="intro">
+  <div>
+    <h1>The receipts,<br><em>live.</em></h1>
+    <p>Three desks, three screens. Scroll and watch the work play out the way it did.</p>
+    <div class="hint">Scroll</div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="stage">
+    <div class="glow"></div>
+    <div class="device" id="device">
+      <div class="screen">
+        <div class="scr scr1" id="scr1">
+          <div class="news-top"><span class="badge">BREAKING</span><b>NHL DESK</b><div class="deadline"><small>DEADLINE</small><span id="dl">00:15:00</span></div></div>
+          <div class="feed"><div class="feed-track" id="feed">
+            <div class="story-card"><i></i><em>NHL · FEATURE</em><p>Corey Perry opens up on his future with the Blackhawks</p></div>
+            <div class="story-card"><i></i><em>NHL · STORY</em><p>Trevor Zegras makes a young fan's day</p></div>
+            <div class="story-card"><i></i><em>NHL · ANALYSIS</em><p>NHL insider reveals the reason behind the Oilers' downfall</p></div>
+            <div class="story-card"><i></i><em>NHL · NEWS</em><p>Who performed the Canadian anthem at the Heritage Classic?</p></div>
+            <div class="story-card"><i></i><em>NHL · FEATURE</em><p>Corey Perry opens up on his future with the Blackhawks</p></div>
+            <div class="story-card"><i></i><em>NHL · STORY</em><p>Trevor Zegras makes a young fan's day</p></div>
+          </div></div>
+        </div>
+        <div class="scr scr2" id="scr2">
+          <div class="lock"><div class="time">9:41</div><div class="date">Monday</div></div>
+          <div class="notes">
+            <div class="note"><div class="ic">◎</div><p><b>New for you ✨</b>Written for one segment, not everyone</p><small>now</small></div>
+            <div class="note"><div class="ic g">✓</div><p><b>WhatsApp · SMS · Push</b>Lifecycle copy people didn't instantly swipe away</p><small>2m</small></div>
+            <div class="note"><div class="ic">◎</div><p><b>New for you ✨</b>Copy written for 300K+ users</p><small>5m</small></div>
+            <div class="note"><div class="ic g">✓</div><p><b>Recharge revenue</b>From about ₹1.5 to 2 lakh to nearly ₹3 lakh a month</p><small>9m</small></div>
+          </div>
+          <div class="counter"><b id="tp">0</b><span>customer touchpoints</span></div>
+        </div>
+        <div class="scr scr3" id="scr3">
+          <div class="serp">
+            <div class="sbar"><span class="g">G</span>ayurvedic wellness brand</div>
+            <div class="results" id="results">
+              <div class="res" style="top:0"><i class="t"></i><i class="s"></i></div>
+              <div class="res" style="top:60px"><i class="t"></i><i class="s"></i></div>
+              <div class="res" style="top:120px"><i class="t"></i><i class="s"></i></div>
+              <div class="res" style="top:180px" id="r4"><i class="t"></i><i class="s"></i></div>
+              <div class="res" style="top:240px" id="r5"><i class="t"></i><i class="s"></i></div>
+              <div class="res cura" id="cura" style="top:240px"><b>cura</b><span>Ayurvedic and Unani wellness</span></div>
+              <div class="rank"><small>Google rank</small><b>#<span id="rk">23</span></b></div>
+            </div>
+            <div class="pagehint" id="ph">page 3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><div class="card"><div class="k">Sportskeeda · 2023 to 2025</div><h2>Hook the fan in the first two lines.</h2><p>Breaking NHL news and features against tight editorial deadlines, where <strong>speed and accuracy both counted.</strong></p></div></div>
+    <div class="step"><div class="card"><div class="k">Horocosmo · Apr to Sep 2026</div><h2>1M+ screens, written like a nudge.</h2><p>Segmented WhatsApp, SMS and push copy for <strong>1M+ customer touchpoints</strong>, and push copy for <strong>300K+ users.</strong></p></div></div>
+    <div class="step"><div class="card"><div class="k">Cura · Sep to 21 Dec 2026</div><h2>Page three to top five on Google.</h2><p>Took Cura's website from <strong>#23 to #4 on Google</strong>, owning keyword research, on page SEO and content updates end to end.</p></div></div>
+  </div>
+</section>
+
+<section class="outro"><div><h2>That's the idea, <em>live.</em></h2><p>In the full site every section gets its own screen like this.</p></div></section>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const mob = matchMedia('(max-width: 899px)').matches;
+const dev = document.getElementById('device');
+const fit = () => { const s = mob ? Math.min(1, (innerHeight * 0.46) / 620, (innerWidth * 0.8) / 300) : Math.min(1, (innerHeight * 0.8) / 620); gsap.set(dev, { scale: s }); return s; };
+let baseScale = fit();
+
+// newsroom feed keeps rolling, deadline keeps ticking
+gsap.to('#feed', { yPercent: -50, duration: 14, ease: 'none', repeat: -1 });
+let secs = 15 * 60; setInterval(() => { secs = secs > 0 ? secs - 1 : 15 * 60; const m = String(Math.floor(secs / 60)).padStart(2, '0'), s = String(secs % 60).padStart(2, '0'); document.getElementById('dl').textContent = `00:${m}:${s}`; }, 1000);
+
+const tp = { v: 0 }, rk = { v: 23 };
+const tl = gsap.timeline({ scrollTrigger: { trigger: '#story', start: 'top top', end: 'bottom bottom', scrub: 0.6 } });
+tl.fromTo(dev, { rotateY: -18, rotateX: 8 }, { rotateY: 10, rotateX: 2, duration: 3, ease: 'none' }, 0)
+  // phone: newsroom to lock screen
+  .to('#scr1', { opacity: 0, y: -40, duration: 0.18 }, 0.55)
+  .fromTo('#scr2', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.18 }, 0.6)
+  .to('.note', { opacity: 1, y: 0, scale: 1, stagger: 0.13, duration: 0.18, ease: 'back.out(1.8)' }, 0.75)
+  .to(tp, { v: 1000000, duration: 0.6, ease: 'power2.out', onUpdate: () => { document.getElementById('tp').textContent = Math.round(tp.v).toLocaleString('en-US') + (tp.v > 999999 ? '+' : ''); } }, 0.75)
+  // morph phone into a laptop
+  .to('#scr2', { opacity: 0, duration: 0.15 }, 1.7)
+  .add(() => dev.classList.toggle('is-laptop', tl.scrollTrigger && tl.scrollTrigger.progress > 0.62), 1.9)
+  .to(dev, { width: mob ? 340 : 760, height: mob ? 240 : 470, borderRadius: 18, duration: 0.25, ease: 'power2.inOut' }, 1.75)
+  .fromTo('#scr3', { opacity: 0 }, { opacity: 1, duration: 0.15 }, 1.95)
+  // Cura climbs from page three to #4
+  .fromTo('#cura', { top: 330, opacity: 0.4 }, { top: 180, opacity: 1, duration: 0.6, ease: 'power2.inOut' }, 2.1)
+  .to('#r4', { top: 240, duration: 0.3 }, 2.4)
+  .to('#r5', { top: 300, opacity: 0, duration: 0.3 }, 2.3)
+  .to(rk, { v: 4, duration: 0.6, ease: 'power2.inOut', onUpdate: () => { document.getElementById('rk').textContent = Math.round(rk.v); document.getElementById('ph').textContent = rk.v > 20 ? 'page 3' : rk.v > 10 ? 'page 2' : 'page 1'; } }, 2.1);
+ScrollTrigger.create({ trigger: '#story', start: 'top top', end: 'bottom bottom', onUpdate: s => dev.classList.toggle('is-laptop', s.progress > 0.6) });
+if (mob) {
+  // on phones the laptop has to fit the narrow screen
+  ScrollTrigger.create({ trigger: '#story', start: 'top top', end: 'bottom bottom', onUpdate: s => { const lap = s.progress > 0.6; gsap.to(dev, { scale: lap ? Math.min(1, innerWidth * 0.9 / 340) : baseScale, duration: 0.4, overwrite: 'auto' }); } });
+}
+if (!mob) {
+  const ry = gsap.quickTo(dev, 'rotationZ', { duration: 0.8 });
+  addEventListener('pointermove', e => ry(((e.clientX / innerWidth) - 0.5) * 4));
+}
+addEventListener('resize', () => { baseScale = fit(); ScrollTrigger.refresh(); });
+</script>
+</body>
+</html>

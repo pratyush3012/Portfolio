@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
   <link rel="preload" as="image" href="assets/pratyush.webp" type="image/webp" />
-  <link rel="stylesheet" href="assets/style.css?v=7" />
+  <link rel="stylesheet" href="assets/style.css?v=8" />
   <script>
     // Hide animated elements only when motion is allowed; failsafe reveals them if scripts never run.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -148,14 +148,6 @@
       </div>
     </section>
 
-    <!-- CHAPTER -->
-    <section class="chapter" id="ch-about" data-scene="tornado" aria-label="Hook the fan in the first two lines">
-      <div class="chapter__sticky">
-        <span></span>
-        <div class="chapter__caption"><p class="chapter__line">Hook the fan in the <em>first two lines.</em></p></div>
-      </div>
-    </section>
-
     <!-- ABOUT -->
     <section class="section about" id="about">
       <div class="wrap">
@@ -202,14 +194,6 @@
           </div>
         </div>
 
-      </div>
-    </section>
-
-    <!-- CHAPTER -->
-    <section class="chapter" id="ch-exp" data-scene="clock" aria-label="Three years. Four desks.">
-      <div class="chapter__sticky">
-        <span></span>
-        <div class="chapter__caption"><p class="chapter__line">Three years. <em>Four desks.</em></p></div>
       </div>
     </section>
 
@@ -271,14 +255,6 @@
             </ul>
           </li>
         </ol>
-      </div>
-    </section>
-
-    <!-- CHAPTER -->
-    <section class="chapter" id="ch-work" data-scene="gauge" aria-label="Cura on Google, from #23 to #4">
-      <div class="chapter__sticky">
-        <span></span>
-        <div class="chapter__caption"><p class="chapter__kicker">Cura on Google</p><p class="chapter__rank">#<span id="chRank">23</span></p><p class="chapter__line">From page three to <em>top five.</em></p></div>
       </div>
     </section>
 
@@ -379,14 +355,6 @@
             </a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER -->
-    <section class="chapter" id="ch-skills" data-scene="keys" aria-label="SEO, Copy, CRM, Scripts">
-      <div class="chapter__sticky">
-        <span></span>
-        <div class="chapter__caption"><p class="chapter__line">SEO ✶ Copy ✶ CRM ✶ <em>Scripts</em></p></div>
       </div>
     </section>
 
@@ -496,13 +464,13 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/main.js?v=7" defer></script>
+  <script src="assets/main.js?v=8" defer></script>
   <script type="module">
     // Load the 3D type case only when motion is allowed and WebGL is there. The page works fully without it.
     const ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && (() => {
       try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
     })();
-    if (ok) import('./assets/type3d.js?v=7').catch(e => console.warn(e));
+    if (ok) import('./assets/type3d.js?v=8').catch(e => console.warn(e));
   </script>
 </body>
 </html>

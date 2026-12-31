@@ -594,11 +594,16 @@ main, .footer { position: relative; z-index: 1; }
   background: linear-gradient(90deg, rgba(13,12,10,.92) 0%, rgba(13,12,10,.72) 34%, rgba(13,12,10,0) 62%);
 }
 
+.has3d .contact::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(13,12,10,.9) 0%, rgba(13,12,10,.6) 45%, rgba(13,12,10,0) 75%);
+}
+
 /* Type case section */
 .typecase { position: relative; padding: clamp(80px, 12vw, 140px) 0; }
 .typecase__sticky { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; padding: 0 var(--pad); }
 .typecase__fallback { font-family: var(--serif); font-style: italic; font-size: clamp(76px, 17vw, 250px); line-height: .9; letter-spacing: -.03em; color: var(--accent); }
-.typecase__caption { font-family: var(--serif); font-size: clamp(26px, 3.4vw, 46px); line-height: 1.08; max-width: 16ch; }
+.typecase__caption { font-family: var(--serif); font-size: clamp(26px, 3.4vw, 46px); line-height: 1.08; max-width: 24ch; }
 .typecase__caption em { color: var(--accent); }
 .typecase__dot { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); transform: rotate(45deg); }
 .has3d .typecase { height: 300vh; padding: 0; }
@@ -608,6 +613,7 @@ main, .footer { position: relative; z-index: 1; }
 .has3d .typecase__caption { opacity: var(--p, 0); transform: translateY(calc((1 - var(--p, 0)) * 34px)); filter: blur(calc((1 - var(--p, 0)) * 8px)); }
 
 /* Case cards laid down like pages */
+.work { overflow-x: clip; }
 .cases { perspective: 1400px; }
 .case { transform-style: preserve-3d; will-change: transform; }
 

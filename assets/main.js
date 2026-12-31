@@ -298,7 +298,7 @@
   // Case cards are laid down like pages on a desk as they scroll in
   $$('.case').forEach(card => {
     gsap.fromTo(card,
-      { rotationX: -58, y: 140, z: -120, opacity: 0, transformOrigin: '50% 100%' },
+      { rotationX: 62, y: 120, z: -80, opacity: 0, transformOrigin: '50% 100%' },
       { rotationX: 0, y: 0, z: 0, opacity: 1, ease: 'power2.out', immediateRender: true,
         scrollTrigger: { trigger: card, start: 'top 100%', end: 'top 64%', scrub: 0.6 } });
     if (fine) {
@@ -343,7 +343,7 @@
 
   // Dates land like an ink stamp
   $$('.job__date, .arc__when').forEach(d => {
-    gsap.fromTo(d, { scale: 1.9, rotation: -9, opacity: 0 },
+    gsap.fromTo(d, { scale: 1.7, rotation: -9, opacity: 0, transformOrigin: d.classList.contains('arc__when') ? '100% 50%' : '0% 50%' },
       { scale: 1, rotation: 0, opacity: 1, duration: 0.55, ease: 'back.out(2.4)',
         scrollTrigger: { trigger: d, start: 'top 90%', once: true } });
   });

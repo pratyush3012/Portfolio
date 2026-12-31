@@ -80,6 +80,9 @@ for (let i = 0; i < N; i++) {
 geo.setAttribute('aGlyph', new InstancedBufferAttribute(aGlyph, 1));
 geo.setAttribute('aSeed', new InstancedBufferAttribute(aSeed, 1));
 geo.setAttribute('aInk', new InstancedBufferAttribute(aInk, 1));
+const aLit = new Float32Array(N);
+const litAttr = new InstancedBufferAttribute(aLit, 1);
+geo.setAttribute('aLit', litAttr);
 
 const uniforms = {
   uAtlas: { value: atlas },
@@ -91,11 +94,12 @@ const uniforms = {
 const mat = new ShaderMaterial({
   uniforms,
   vertexShader: /* glsl */`
-    attribute float aGlyph; attribute float aSeed; attribute float aInk;
+    attribute float aGlyph; attribute float aSeed; attribute float aInk; attribute float aLit;
+    varying float vLit;
     varying vec2 vUv; varying vec3 vN; varying vec3 vWN; varying vec3 vWP;
     varying float vGlyph; varying float vInk; varying float vSeed; varying float vDepth;
     void main() {
-      vUv = uv; vN = normal; vGlyph = aGlyph; vInk = aInk; vSeed = aSeed;
+      vUv = uv; vN = normal; vGlyph = aGlyph; vInk = aInk; vSeed = aSeed; vLit = aLit;
       mat4 m = modelMatrix * instanceMatrix;
       vec4 wp = m * vec4(position, 1.0); vWP = wp.xyz;
       vWN = normalize(mat3(m) * normal);
@@ -106,7 +110,7 @@ const mat = new ShaderMaterial({
     uniform sampler2D uAtlas; uniform vec3 uLight; uniform vec3 uCam;
     uniform float uFogNear; uniform float uFogFar; uniform float uGlow;
     varying vec2 vUv; varying vec3 vN; varying vec3 vWN; varying vec3 vWP;
-    varying float vGlyph; varying float vInk; varying float vSeed; varying float vDepth;
+    varying float vGlyph; varying float vInk; varying float vSeed; varying float vDepth; varying float vLit;
     vec2 cell(vec2 uv, float g) {
       uv = clamp(uv, 0.04, 0.96);
       float c = mod(g, 8.0), r = floor(g / 8.0);
@@ -123,10 +127,11 @@ const mat = new ShaderMaterial({
       float emissive = 0.0;
       if (vN.z > 0.5) {
         float a = texture2D(uAtlas, cell(vUv, vGlyph)).r;
-        vec3 faceC = mix(vec3(0.135, 0.124, 0.108), orange, vInk);
-        vec3 glyphC = mix(cream, vec3(0.06, 0.05, 0.04), vInk);
+        float ink = max(vInk, vLit);
+        vec3 faceC = mix(vec3(0.135, 0.124, 0.108), orange, ink);
+        vec3 glyphC = mix(cream, vec3(0.06, 0.05, 0.04), ink);
         col = mix(faceC, glyphC, a) * bevel;
-        emissive = a * (1.0 - vInk) * 0.18;
+        emissive = a * (1.0 - ink) * 0.18 + (1.0 - a) * vLit * 0.35;
       } else if (vN.z < -0.5) {
         float a = texture2D(uAtlas, cell(1.0 - vUv, mod(vGlyph + 11.0, 64.0))).r;
         col = mix(orange, vec3(0.08, 0.06, 0.05), a) * bevel;
@@ -277,13 +282,13 @@ const F = {
     o.y = b.home.y + Math.cos(t * 0.28 + b.seed * 25) * 0.4 + (1 - intro) * 16;
     o.z = b.home.z;
     o.rx = b.rx + t * b.sx; o.ry = b.ry + t * b.sy; o.rz = (b.rz + t * b.sz) * 0.5;
-    o.s = b.homeScale * mix(0.001, 1, intro); o.tumble = 1;
+    o.s = b.homeScale * mix(0.001, 1, intro); o.tumble = 1; o.lit = 0;
   },
   // Type case: the word holds its shape, flips to orange, then rides up with the page
   word(b, t, o) {
     o.x = b.word.x; o.y = b.word.y + wordLift; o.z = b.word.z;
-    const fi = b.halo ? 0 : ease(clamp(flipP * 1.7 - b.flipStag * 0.7));
-    o.rx = fi * Math.PI + Math.sin(t * 1.3 + b.seed * 9) * 0.05; o.ry = Math.cos(t * 1.1 + b.seed * 7) * 0.05; o.rz = 0;
+    o.lit = b.halo ? 0 : ease(clamp(flipP * 1.7 - b.flipStag * 0.7));
+    o.rx = 0; o.ry = 0; o.rz = 0;
     o.s = b.halo ? 0.4 : wordScale; o.tumble = 0;
   },
   // About: a river of letters flowing across the page, a sentence in motion
@@ -298,7 +303,7 @@ const F = {
     o.z = -3 - lane * 1.1 + Math.cos(x * 0.3 + t * 0.5) * 0.6;
     o.rx = (wave > 0.55 ? Math.PI : 0) + Math.cos(x * 0.45 + t * 0.7) * 0.5;
     o.ry = Math.sin(t * 0.4 + b.seed * 12) * 0.3; o.rz = wave * 0.25;
-    o.s = portrait ? 0.4 : 0.5; o.tumble = 0;
+    o.s = portrait ? 0.4 : 0.5; o.tumble = 0; o.lit = 0;
   },
   // Experience: letters spiral up a slowly turning tower, one floor per year
   helix(b, t, o) {
@@ -311,14 +316,14 @@ const F = {
     o.y = (b.u - 0.5) * v.h * 1.3;
     o.z = -4 + Math.sin(ang) * r;
     o.rx = b.seed > 0.85 ? Math.PI : 0; o.ry = -ang + Math.PI / 2; o.rz = 0;
-    o.s = portrait ? 0.38 : 0.48; o.tumble = 0;
+    o.s = portrait ? 0.38 : 0.48; o.tumble = 0; o.lit = 0;
   },
   // Work: a staircase chart that keeps climbing, the top step of each column lit
   stairs(b, t, o) {
     const bob = Math.sin(t * 1.2 + b.stair.x * 0.8) * 0.06;
     o.x = b.stair.x; o.y = b.stair.y + bob; o.z = b.stair.z;
     o.rx = b.stairTop ? Math.PI : 0; o.ry = -0.35; o.rz = 0;
-    o.s = stairCell * 0.86; o.tumble = 0;
+    o.s = stairCell * 0.86; o.tumble = 0; o.lit = 0;
   },
   // Skills: a spinning daisy wheel, the print head of old typewriters, made of letters
   ring(b, t, o) {
@@ -330,7 +335,7 @@ const F = {
     o.x = cx + Math.cos(ang) * R; o.y = cy + Math.sin(ang) * R;
     o.z = -4 + Math.sin(ang * 3 + t) * 0.35 - ring * 0.8;
     o.rx = (ring ? Math.PI : 0) + 0.25; o.ry = -0.3; o.rz = ang - Math.PI / 2;
-    o.s = portrait ? 0.36 : 0.46; o.tumble = 0;
+    o.s = portrait ? 0.36 : 0.46; o.tumble = 0; o.lit = 0;
   },
   // Contact: the cloud comes back, quieter, on the right, away from the text
   contact(b, t, o) {
@@ -406,7 +411,12 @@ function frame(now) {
   for (let i = 0; i < SCENES.length; i++) {
     const s = SCENES[i], n = SCENES[i + 1];
     if (ys < s.a2 || !n) { ia = i; w = 0; break; }
-    if (ys < n.a) { ia = i; w = ease(map((ys - s.a2) / Math.max(1, n.a - s.a2), 0.15, 0.85)); break; }
+    if (ys < n.a) {
+      ia = i;
+      if (i === 0) { const h0 = SCENES[0].el.offsetHeight; w = ease(map(ys, h0 * 0.28, Math.max(h0 * 0.28 + 1, n.a - innerHeight * 0.5))); }
+      else w = ease(map((ys - s.a2) / Math.max(1, n.a - s.a2), 0.15, 0.85));
+      break;
+    }
   }
   const SA = SCENES[ia], SB = SCENES[Math.min(ia + 1, SCENES.length - 1)];
 
@@ -436,6 +446,7 @@ function frame(now) {
   const burst = ptr.burst; ptr.burst *= Math.exp(-dt * 10);
   const R = small() ? 2.4 : 2.0;
   const oa = out[0], ob = out[1];
+  const inWord = (SA.fn === F.word && w < 0.98) || (SB.fn === F.word && w > 0.02);
   for (let i = 0; i < N; i++) {
     const b = B[i];
     SA.fn(b, t, oa);
@@ -449,17 +460,18 @@ function frame(now) {
     const tx = mix(oa.x, w > 0 ? ob.x : 0, wi), ty = mix(oa.y, w > 0 ? ob.y : 0, wi), tz = mix(oa.z, w > 0 ? ob.z : 0, wi);
     const rx = mix(oa.rx, w > 0 ? ob.rx : 0, wi), ry = mix(oa.ry, w > 0 ? ob.ry : 0, wi), rz = mix(oa.rz, w > 0 ? ob.rz : 0, wi);
     const s = mix(oa.s, w > 0 ? ob.s : 0, wi);
+    aLit[i] = mix(oa.lit || 0, w > 0 ? (ob.lit || 0) : 0, wi);
 
     // pointer push
     if (ptr.active || burst > 0.02) {
       const ex = b.p.x - ptr.x, ey = b.p.y - ptr.y;
       const d2 = ex * ex + ey * ey;
-      if (ptr.active && d2 < R * R && b.p.z > -6) {
+      if (ptr.active && d2 < R * R && b.p.z > -6 && !inWord) {
         const f = (1 - Math.sqrt(d2) / R) * 9 * dt;
         b.push.x += ex * f; b.push.y += ey * f; b.push.z += f * 0.8;
         b.spin += f * 2.2;
       }
-      if (burst > 0.02) {
+      if (burst > 0.02 && !inWord) {
         const bx = b.p.x - ptr.bx, by = b.p.y - ptr.by, bd = Math.sqrt(bx * bx + by * by) + 0.3;
         if (bd < 4.5) {
           const f = burst * (4.5 - bd) * 1.6 * dt * 10;
@@ -482,6 +494,7 @@ function frame(now) {
     mesh.setMatrixAt(i, dummy.matrix);
   }
   mesh.instanceMatrix.needsUpdate = true;
+  litAttr.needsUpdate = true;
   uniforms.uLight.value.set(4 + pn * 5, 5 + pm * 3, 9);
   renderer.render(scene, camera);
 }

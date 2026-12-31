@@ -313,8 +313,8 @@ const F = {
   tornado(b, t, o) {
     const v = visible(-1);
     const h = b.u;
-    const cx = portrait ? v.w * 0.18 : v.w * 0.3;
-    const r = mix(0.18, portrait ? 1.15 : 1.9, Math.pow(h, 1.4)) + (b.seed - 0.5) * 0.35;
+    const cx = portrait ? 0 : v.w * 0.3;
+    const r = mix(0.2, portrait ? 1.15 : 2.3, Math.pow(h, 1.3)) + (b.seed - 0.5) * 0.35;
     const a = b.seed * 40 + t * (1.5 - h * 0.7) * (1 + vel * 2.2);
     o.x = cx + Math.cos(a) * r + Math.sin(h * 7 + t * 1.3) * 0.35 * h;
     o.y = (h - 0.5) * v.h * 1.15;
@@ -326,8 +326,8 @@ const F = {
   // Experience: a newsroom deadline clock built from letters. The hands run with your scroll
   clock(b, t, o) {
     const v = visible(-2);
-    const Rc = portrait ? v.w * 0.36 : 2.5;
-    const cx = portrait ? v.w * 0.14 : -v.w * 0.31, cy = portrait ? -v.h * 0.2 : -v.h * 0.12;
+    const Rc = portrait ? v.w * 0.36 : Math.min(2.3, v.w * 0.135);
+    const cx = portrait ? 0 : v.w * 0.32, cy = portrait ? -v.h * 0.02 : -v.h * 0.02;
     const mA = Math.PI / 2 - clockSpin - t * 0.2;
     const tick = Math.floor(t);
     const sA = Math.PI / 2 - (tick + easeOut(clamp((t - tick) * 6))) * (Math.PI * 2 / 60);
@@ -338,7 +338,7 @@ const F = {
     else if (u < 0.82) { const d = (u - 0.64) / 0.18; const side = b.seed > 0.5 ? 0.12 : -0.12; lx = Math.cos(mA) * d * Rc * 0.86 - Math.sin(mA) * side; ly = Math.sin(mA) * d * Rc * 0.86 + Math.cos(mA) * side; lit = 1; rot = mA; sc *= 0.9; }
     else if (u < 0.93) { const hA = mA / 12 + 1.1; const d = (u - 0.82) / 0.11; const side = b.seed > 0.5 ? 0.14 : -0.14; lx = Math.cos(hA) * d * Rc * 0.55 - Math.sin(hA) * side; ly = Math.sin(hA) * d * Rc * 0.55 + Math.cos(hA) * side; rot = hA; }
     else { const d = (u - 0.93) / 0.07; lx = Math.cos(sA) * d * Rc * 0.95; ly = Math.sin(sA) * d * Rc * 0.95; lit = d > 0.8 ? 1 : 0; sc *= 0.7; rot = sA; }
-    const tilt = portrait ? 0.2 : 0.42;
+    const tilt = portrait ? 0.2 : -0.32;
     o.x = cx + lx * Math.cos(tilt); o.y = cy + ly; o.z = -2 - lx * Math.sin(tilt);
     o.rx = 0; o.ry = tilt; o.rz = rot - Math.PI / 2;
     o.s = sc; o.tumble = 0; o.lit = lit;
@@ -346,8 +346,8 @@ const F = {
   // Work: "moved the needle", literally. A gauge of letters whose needle swings up as you read
   gauge(b, t, o) {
     const v = visible(-2);
-    const Rg = portrait ? v.w * 0.36 : 1.95;
-    const cx = portrait ? 0 : v.w * 0.36, cy = portrait ? -v.h * 0.3 : v.h * 0.16;
+    const Rg = portrait ? v.w * 0.27 : Math.min(2.4, v.w * 0.14);
+    const cx = portrait ? 0 : v.w * 0.3, cy = portrait ? -v.h * 0.08 : -v.h * 0.12;
     const nA = needleA;
     const u = b.u;
     let x, y, z = 0, lit = 0, sc = portrait ? 0.32 : 0.42, rot = 0, rx = 0, ry = 0;
@@ -375,14 +375,14 @@ const F = {
       sc *= (1 - life) * 0.9; rx = t * 5 + b.seed * 10; ry = t * 4; lit = b.seed > 0.4 ? 1 : 0;
     }
     o.x = cx + x; o.y = cy + y; o.z = -2 + z;
-    o.rx = rx; o.ry = ry - (portrait ? 0 : 0.25); o.rz = rot;
+    o.rx = rx; o.ry = ry + (portrait ? 0 : 0.2); o.rz = rot;
     o.s = sc; o.tumble = 0; o.lit = lit;
   },
   // Skills: a keyboard made of letter keys. Keys press as if someone is typing, and the typed letters float up
   keys(b, t, o) {
     const v = visible(-1);
-    const kz = portrait ? v.w / 11 : 0.56;
-    const cx = portrait ? 0 : v.w * 0.27, cy = portrait ? -v.h * 0.3 : v.h * 0.02;
+    const kz = portrait ? v.w / 11 : Math.min(0.56, v.w * 0.034);
+    const cx = portrait ? 0 : v.w * 0.3, cy = portrait ? -v.h * 0.12 : -v.h * 0.24;
     const tilt = 1.0;
     const place = (lx, ly, lz) => {
       o.x = cx + lx; o.y = cy + ly * Math.cos(tilt) + lz * Math.sin(tilt); o.z = -1 - ly * Math.sin(tilt) + lz * Math.cos(tilt);
@@ -402,7 +402,7 @@ const F = {
     const life = (t * 0.22 + b.seed * 5) % 1;
     const src = KEYS[Math.floor(b.seed * 997) % KEYS.length];
     place(src.x * kz, src.y * kz, 0.2);
-    o.x += Math.sin(b.seed * 40 + life * 3) * life * (portrait ? 1.2 : 2.2);
+    o.x += Math.sin(b.seed * 40 + life * 3) * life * (portrait ? 1.2 : 1.6);
     o.y += life * v.h * 0.95;
     o.z += life * 2.5;
     o.rx = t * b.sx * 4; o.ry = t * b.sy * 4; o.rz = life * 3;
@@ -421,10 +421,10 @@ const F = {
 const SCENES = [
   { sel: '.hero', fn: F.cloud, op: 1, opS: 1 },
   { sel: '#typecase', fn: F.word, op: 1, opS: 1, hold: true },
-  { sel: '#about', fn: F.tornado, op: 0.85, opS: 0.5 },
-  { sel: '#experience', fn: F.clock, op: 0.8, opS: 0.45 },
-  { sel: '#work', fn: F.gauge, op: 0.85, opS: 0.5 },
-  { sel: '#skills', fn: F.keys, op: 0.85, opS: 0.5 },
+  { sel: '#about', fn: F.tornado, op: 1, opS: 0.55 },
+  { sel: '#experience', fn: F.clock, op: 1, opS: 0.5 },
+  { sel: '#work', fn: F.gauge, op: 1, opS: 0.55 },
+  { sel: '#skills', fn: F.keys, op: 1, opS: 0.55 },
   { sel: '#contact', fn: F.contact, op: 0.42, opS: 0.22 },
 ].map(s => ({ ...s, el: document.querySelector(s.sel), a: 0, a2: 0 })).filter(s => s.el);
 
@@ -439,7 +439,8 @@ function measure() {
     else {
       const mid = top + Math.min(r.height, vh * 1.4) / 2 - vh / 2;
       s.a = Math.max(top - vh * 0.1, mid - vh * 0.25);
-      s.a2 = Math.max(s.a, Math.min(top + r.height - vh * 0.9, mid + vh * 0.6));
+      s.a2 = Math.max(s.a, top + r.height - vh * 0.75);
+      s.gapA = top + r.height - vh * 1.2; s.gapB = top + r.height - vh * 0.85;
     }
   });
   const last = SCENES[SCENES.length - 1];
@@ -513,7 +514,9 @@ function frame(now) {
   uniforms.uGlow.value = SA.fn === F.word ? flipP * (1 - w) : 0;
 
   const opA = portrait ? SA.opS : SA.op, opB = portrait ? SB.opS : SB.op;
-  const op = mix(opA, opB, w);
+  let op = mix(opA, opB, w);
+  // phones: the scene gets its own open stretch at the end of each section, shown at full strength there
+  if (portrait && SA.gapA !== undefined && w === 0) op = mix(op, 0.95, map(ys, SA.gapA, SA.gapB));
   canvas.style.opacity = op.toFixed(3);
   if (op < 0.005) return;
 

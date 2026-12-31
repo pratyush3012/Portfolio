@@ -29,6 +29,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <canvas id="type3d" aria-hidden="true"></canvas>
 
   <!-- NAV -->
   <header class="nav" id="nav">
@@ -137,6 +138,15 @@
         <span>SEO Content</span><b>✶</b><span>Website Copy</span><b>✶</b><span>Amazon A+ Content</span><b>✶</b><span>Reel Scripts</span><b>✶</b><span>CRM Campaigns</span><b>✶</b><span>Push Notifications</span><b>✶</b><span>Brand Voice</span><b>✶</b><span>Keyword Research</span><b>✶</b>
       </div>
     </div>
+
+    <!-- TYPE CASE -->
+    <section class="typecase" id="typecase" aria-label="One obsession: attention">
+      <div class="typecase__sticky">
+        <p class="eyebrow typecase__eyebrow"><span class="typecase__dot" aria-hidden="true"></span> The type case</p>
+        <p class="typecase__fallback" aria-hidden="true">Attention.</p>
+        <p class="typecase__caption">Hundreds of letters. <em>One word that matters.</em></p>
+      </div>
+    </section>
 
     <!-- ABOUT -->
     <section class="section about" id="about">
@@ -452,5 +462,12 @@
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
   <script src="assets/main.js" defer></script>
+  <script type="module">
+    // Load the 3D type case only when motion is allowed and WebGL is there. The page works fully without it.
+    const ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && (() => {
+      try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
+    })();
+    if (ok) import('./assets/type3d.js').catch(e => console.warn(e));
+  </script>
 </body>
 </html>

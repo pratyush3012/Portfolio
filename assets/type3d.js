@@ -313,32 +313,33 @@ const F = {
   tornado(b, t, o) {
     const v = visible(-1);
     const h = b.u;
-    const cx = portrait ? 0 : v.w * 0.3;
-    const r = mix(0.2, portrait ? 1.15 : 2.3, Math.pow(h, 1.3)) + (b.seed - 0.5) * 0.35;
-    const a = b.seed * 40 + t * (1.5 - h * 0.7) * (1 + vel * 2.2);
+    const cx = (portrait || curBig) ? 0 : v.w * 0.3;
+    const rMax = curBig ? Math.min(v.w * 0.42, 4.6) : (portrait ? 1.15 : 2.3);
+    const r = mix(0.2, rMax, Math.pow(h, 1.3)) + (b.seed - 0.5) * 0.35;
+    const a = b.seed * 40 + t * (1.5 - h * 0.7) * (1 + vel * 2.2) + curBig * curP * 9;
     o.x = cx + Math.cos(a) * r + Math.sin(h * 7 + t * 1.3) * 0.35 * h;
     o.y = (h - 0.5) * v.h * 1.15;
-    o.z = -1 + Math.sin(a) * r;
+    o.z = -1 + Math.sin(a) * r + curBig * Math.pow(curP, 1.6) * 11;
     o.rx = t * b.sx * 3 + a; o.ry = a * 0.5; o.rz = t * b.sz * 2;
-    o.s = mix(0.26, portrait ? 0.46 : 0.6, h) * (0.8 + b.seed * 0.4); o.tumble = 0;
+    o.s = mix(0.26, portrait ? 0.46 : 0.6, h) * (0.8 + b.seed * 0.4) * (curBig ? 1.35 : 1); o.tumble = 0;
     o.lit = b.seed > 0.74 ? 1 : 0;
   },
   // Experience: a newsroom deadline clock built from letters. The hands run with your scroll
   clock(b, t, o) {
     const v = visible(-2);
-    const Rc = portrait ? v.w * 0.36 : Math.min(2.3, v.w * 0.135);
-    const cx = portrait ? 0 : v.w * 0.32, cy = portrait ? -v.h * 0.02 : -v.h * 0.02;
-    const mA = Math.PI / 2 - clockSpin - t * 0.2;
+    const Rc = curBig ? Math.min(v.h * 0.3, v.w * 0.4) : (portrait ? v.w * 0.36 : Math.min(2.3, v.w * 0.135));
+    const cx = (portrait || curBig) ? 0 : v.w * 0.32, cy = curBig ? v.h * 0.09 : -v.h * 0.02;
+    const mA = Math.PI / 2 - clockSpin - t * 0.2 - curBig * curP * Math.PI * 2 * 6;
     const tick = Math.floor(t);
     const sA = Math.PI / 2 - (tick + easeOut(clamp((t - tick) * 6))) * (Math.PI * 2 / 60);
     const u = b.u;
-    let lx, ly, lit = 0, sc = portrait ? 0.3 : 0.38, rot = 0;
+    let lx, ly, lit = 0, sc = (portrait ? 0.3 : 0.38) * (curBig ? 1.45 : 1), rot = 0;
     if (u < 0.5) { const a = u / 0.5 * Math.PI * 2; const R = Rc + (b.seed > 0.55 ? 0.34 : 0); lx = Math.cos(a) * R; ly = Math.sin(a) * R; rot = a; }
     else if (u < 0.64) { const q = (u - 0.5) / 0.14; const kk = Math.floor(q * 12); const d = (q * 12) % 1; const a = kk / 12 * Math.PI * 2; const R = Rc - 0.35 - d * 0.6; lx = Math.cos(a) * R; ly = Math.sin(a) * R; lit = 1; rot = a; }
     else if (u < 0.82) { const d = (u - 0.64) / 0.18; const side = b.seed > 0.5 ? 0.12 : -0.12; lx = Math.cos(mA) * d * Rc * 0.86 - Math.sin(mA) * side; ly = Math.sin(mA) * d * Rc * 0.86 + Math.cos(mA) * side; lit = 1; rot = mA; sc *= 0.9; }
     else if (u < 0.93) { const hA = mA / 12 + 1.1; const d = (u - 0.82) / 0.11; const side = b.seed > 0.5 ? 0.14 : -0.14; lx = Math.cos(hA) * d * Rc * 0.55 - Math.sin(hA) * side; ly = Math.sin(hA) * d * Rc * 0.55 + Math.cos(hA) * side; rot = hA; }
     else { const d = (u - 0.93) / 0.07; lx = Math.cos(sA) * d * Rc * 0.95; ly = Math.sin(sA) * d * Rc * 0.95; lit = d > 0.8 ? 1 : 0; sc *= 0.7; rot = sA; }
-    const tilt = portrait ? 0.2 : -0.32;
+    const tilt = curBig ? Math.sin(t * 0.4) * 0.15 : (portrait ? 0.2 : -0.32);
     o.x = cx + lx * Math.cos(tilt); o.y = cy + ly; o.z = -2 - lx * Math.sin(tilt);
     o.rx = 0; o.ry = tilt; o.rz = rot - Math.PI / 2;
     o.s = sc; o.tumble = 0; o.lit = lit;
@@ -346,11 +347,11 @@ const F = {
   // Work: "moved the needle", literally. A gauge of letters whose needle swings up as you read
   gauge(b, t, o) {
     const v = visible(-2);
-    const Rg = portrait ? v.w * 0.27 : Math.min(2.4, v.w * 0.14);
-    const cx = portrait ? 0 : v.w * 0.3, cy = portrait ? -v.h * 0.08 : -v.h * 0.12;
+    const Rg = curBig ? Math.min(v.w * 0.36, v.h * 0.38) : (portrait ? v.w * 0.27 : Math.min(2.4, v.w * 0.14));
+    const cx = (portrait || curBig) ? 0 : v.w * 0.3, cy = curBig ? -v.h * 0.46 : (portrait ? -v.h * 0.08 : -v.h * 0.12);
     const nA = needleA;
     const u = b.u;
-    let x, y, z = 0, lit = 0, sc = portrait ? 0.32 : 0.42, rot = 0, rx = 0, ry = 0;
+    let x, y, z = 0, lit = 0, sc = (portrait ? 0.32 : 0.42) * (curBig ? 1.5 : 1), rot = 0, rx = 0, ry = 0;
     if (u < 0.58) {
       const layer = Math.floor(b.seed * 3);
       const a = Math.PI - (u / 0.58) * Math.PI;
@@ -375,15 +376,15 @@ const F = {
       sc *= (1 - life) * 0.9; rx = t * 5 + b.seed * 10; ry = t * 4; lit = b.seed > 0.4 ? 1 : 0;
     }
     o.x = cx + x; o.y = cy + y; o.z = -2 + z;
-    o.rx = rx; o.ry = ry + (portrait ? 0 : 0.2); o.rz = rot;
+    o.rx = rx; o.ry = ry + ((portrait || curBig) ? 0 : 0.2); o.rz = rot;
     o.s = sc; o.tumble = 0; o.lit = lit;
   },
   // Skills: a keyboard made of letter keys. Keys press as if someone is typing, and the typed letters float up
   keys(b, t, o) {
     const v = visible(-1);
-    const kz = portrait ? v.w / 11 : Math.min(0.56, v.w * 0.034);
-    const cx = portrait ? 0 : v.w * 0.3, cy = portrait ? -v.h * 0.12 : -v.h * 0.24;
-    const tilt = 1.0;
+    const kz = curBig ? Math.min(v.w / 11.5, 1.05) : (portrait ? v.w / 11 : Math.min(0.56, v.w * 0.034));
+    const cx = (portrait || curBig) ? 0 : v.w * 0.3, cy = curBig ? v.h * 0.03 : (portrait ? -v.h * 0.12 : -v.h * 0.24);
+    const tilt = curBig ? 0.85 - curP * 0.35 : 1.0;
     const place = (lx, ly, lz) => {
       o.x = cx + lx; o.y = cy + ly * Math.cos(tilt) + lz * Math.sin(tilt); o.z = -1 - ly * Math.sin(tilt) + lz * Math.cos(tilt);
     };
@@ -403,10 +404,10 @@ const F = {
     const src = KEYS[Math.floor(b.seed * 997) % KEYS.length];
     place(src.x * kz, src.y * kz, 0.2);
     o.x += Math.sin(b.seed * 40 + life * 3) * life * (portrait ? 1.2 : 1.6);
-    o.y += life * v.h * 0.95;
-    o.z += life * 2.5;
+    o.y += life * v.h * (curBig ? 1.15 : 0.95);
+    o.z += life * (curBig ? 6 : 2.5);
     o.rx = t * b.sx * 4; o.ry = t * b.sy * 4; o.rz = life * 3;
-    o.s = (portrait ? 0.32 : 0.42) * Math.sin(Math.min(1, life * 1.15) * Math.PI) * 1.2;
+    o.s = (portrait ? 0.32 : 0.42) * (curBig ? 1.5 : 1) * Math.sin(Math.min(1, life * 1.15) * Math.PI) * 1.2;
     o.tumble = 0; o.lit = b.seed > 0.62 ? 1 : 0;
   },
   // Contact: the cloud comes back, quieter, on the right, away from the text
@@ -421,9 +422,13 @@ const F = {
 const SCENES = [
   { sel: '.hero', fn: F.cloud, op: 1, opS: 1 },
   { sel: '#typecase', fn: F.word, op: 1, opS: 1, hold: true },
+  { sel: '#ch-about', fn: F.tornado, op: 1, opS: 1, hold: true, big: 1 },
   { sel: '#about', fn: F.tornado, op: 1, opS: 0.55 },
+  { sel: '#ch-exp', fn: F.clock, op: 1, opS: 1, hold: true, big: 1 },
   { sel: '#experience', fn: F.clock, op: 1, opS: 0.5 },
+  { sel: '#ch-work', fn: F.gauge, op: 1, opS: 1, hold: true, big: 1 },
   { sel: '#work', fn: F.gauge, op: 1, opS: 0.55 },
+  { sel: '#ch-skills', fn: F.keys, op: 1, opS: 1, hold: true, big: 1 },
   { sel: '#skills', fn: F.keys, op: 1, opS: 0.55 },
   { sel: '#contact', fn: F.contact, op: 0.42, opS: 0.22 },
 ].map(s => ({ ...s, el: document.querySelector(s.sel), a: 0, a2: 0 })).filter(s => s.el);
@@ -435,7 +440,7 @@ function measure() {
     const r = s.el.getBoundingClientRect();
     const top = r.top + y;
     if (i === 0) { s.a = 0; s.a2 = 0; }
-    else if (s.hold) { s.a = top; s.a2 = top + r.height - vh; tcTop = top; tcH = r.height; wordEnd = s.a2; }
+    else if (s.hold) { s.a = top; s.a2 = top + r.height - vh; if (s.fn === F.word) { tcTop = top; tcH = r.height; wordEnd = s.a2; } }
     else {
       const mid = top + Math.min(r.height, vh * 1.4) / 2 - vh / 2;
       s.a = Math.max(top - vh * 0.1, mid - vh * 0.25);
@@ -467,6 +472,8 @@ document.addEventListener('pointerleave', () => { ptr.active = false; });
 /* ---------- Loop ---------- */
 const dummy = new Object3D();
 let last = performance.now(), t0 = last, visibleNow = true, camX = 0, camY = 0, ys = scrollY, heroS = 0;
+let curBig = 0, curP = 0;
+const chRank = document.getElementById('chRank');
 let wordLift = 0, flipP = 0, vel = 0, lastYs = scrollY, clockSpin = 0, needleA = Math.PI, needleV = 0;
 document.addEventListener('visibilitychange', () => { visibleNow = !document.hidden; if (visibleNow) { last = performance.now(); requestAnimationFrame(frame); } });
 
@@ -482,8 +489,9 @@ function frame(now) {
   vel += (sp - vel) * (1 - Math.exp(-dt * 4));
   clockSpin = ys / innerHeight * 1.6;
   {
-    const ws = SCENES.find(x => x.fn === F.gauge);
-    const wp = ws ? clamp((ys - (ws.a - innerHeight * 0.6)) / Math.max(1, ws.a2 - ws.a + innerHeight * 0.6)) : 0;
+    const ws = SCENES.find(x => x.fn === F.gauge && x.big);
+    const wp = ws ? clamp((ys - ws.a) / Math.max(1, (ws.a2 - ws.a) * 0.8)) : 0;
+    if (chRank) chRank.textContent = String(Math.round(23 - 19 * wp));
     const target = Math.PI - wp * Math.PI * 0.94;
     needleV += ((target - needleA) * 60 - needleV * 9) * dt;
     needleA += needleV * dt;
@@ -503,6 +511,12 @@ function frame(now) {
     }
   }
   const SA = SCENES[ia], SB = SCENES[Math.min(ia + 1, SCENES.length - 1)];
+  SCENES.forEach(sc => {
+    if (!sc.big) return;
+    sc.p = clamp((ys - sc.a) / Math.max(1, sc.a2 - sc.a));
+    const cap = sc.cap || (sc.cap = sc.el.querySelector('.chapter__caption'));
+    if (cap) cap.style.setProperty('--p', (map(ys, sc.a - vh * 0.35, sc.a + (sc.a2 - sc.a) * 0.12) * (1 - map(ys, sc.a2 - vh * 0.05, sc.a2 + vh * 0.35))).toFixed(3));
+  });
 
   // Type case details: flip wave while pinned, then the word rides up with the page
   const pTC = clamp((ys - tcTop) / Math.max(1, tcH - vh));
@@ -535,9 +549,11 @@ function frame(now) {
   const inWord = (SA.fn === F.word && w < 0.98) || (SB.fn === F.word && w > 0.02);
   for (let i = 0; i < N; i++) {
     const b = B[i];
+    curBig = SA.big || 0; curP = SA.p || 0;
     SA.fn(b, t, oa);
     let wi = 0;
     if (w > 0) {
+      curBig = SB.big || 0; curP = SB.p || 0;
       SB.fn(b, t, ob);
       // the word sets in a left to right wave, other scenes in a looser stagger
       const st = (SA.fn === F.cloud && SB.fn === F.word) ? b.stag : b.morph;

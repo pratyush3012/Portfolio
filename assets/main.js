@@ -119,20 +119,20 @@
       ],
       chips: ['CleverTap', 'Netcore', 'Branch', 'Segmentation'],
     },
-    wancry: {
-      kicker: 'Personal project · AI',
-      title: 'Wancry AI: my own workflow sidekick',
+    raidex: {
+      kicker: 'RaideX · Founder',
+      title: 'RaideX: my own self drive marketplace',
       rows: [
-        ['The idea', 'A writer spends a lot of time on work that is not writing. I wanted an assistant to take some of that off my plate.'],
-        ['What I built', 'Designed and developed an AI-powered personal assistant for workflow automation, productivity and task management.'],
-        ['Why it matters', 'I use AI writing and research tools every day, and building one taught me where they help and where a human writer still has to step in.'],
+        ['The idea', 'Renting a car usually means rental counter queues and worn out fleet cars. RaideX lets local hosts list their own cars, bikes and EVs, and lets people drive them.'],
+        ['What I\'m building', 'A marketplace where every listing is reviewed before it goes live, the full price shows before you pay, and photos are taken at every handover. The first planned cities are Delhi NCR, Bengaluru, Mumbai, Pune and Jaipur.'],
+        ['Where it stands', 'Early access. The website is live at raidex.in and the app is coming soon.'],
       ],
-      chips: ['AI tools', 'Automation', 'Productivity'],
+      chips: ['Founder', 'Marketplace', 'Brand voice', 'Website copy'],
     },
   };
   const modal = $('#caseModal');
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  $$('.case__open').forEach(btn => btn.addEventListener('click', () => {
+  $$('button.case__open').forEach(btn => btn.addEventListener('click', () => {
     const c = CASES[btn.dataset.case];
     $('#caseKicker').textContent = c.kicker;
     $('#caseTitle').textContent = c.title;

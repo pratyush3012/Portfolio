@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
   <link rel="preload" as="image" href="assets/pratyush.webp" type="image/webp" />
-  <link rel="stylesheet" href="assets/style.css?v=6" />
+  <link rel="stylesheet" href="assets/style.css?v=7" />
   <script>
     // Hide animated elements only when motion is allowed; failsafe reveals them if scripts never run.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -149,6 +149,14 @@
       </div>
     </section>
 
+    <!-- CHAPTER -->
+    <section class="chapter" id="ch-about" data-scene="tornado" aria-label="Hook the fan in the first two lines">
+      <div class="chapter__sticky">
+        <span></span>
+        <div class="chapter__caption"><p class="chapter__line">Hook the fan in the <em>first two lines.</em></p></div>
+      </div>
+    </section>
+
     <!-- ABOUT -->
     <section class="section about" id="about">
       <div class="wrap">
@@ -195,6 +203,14 @@
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- CHAPTER -->
+    <section class="chapter" id="ch-exp" data-scene="clock" aria-label="Three years. Four desks.">
+      <div class="chapter__sticky">
+        <span></span>
+        <div class="chapter__caption"><p class="chapter__line">Three years. <em>Four desks.</em></p></div>
       </div>
     </section>
 
@@ -259,6 +275,14 @@
       </div>
     </section>
 
+    <!-- CHAPTER -->
+    <section class="chapter" id="ch-work" data-scene="gauge" aria-label="Cura on Google, from #23 to #4">
+      <div class="chapter__sticky">
+        <span></span>
+        <div class="chapter__caption"><p class="chapter__kicker">Cura on Google</p><p class="chapter__rank">#<span id="chRank">23</span></p><p class="chapter__line">From page three to <em>top five.</em></p></div>
+      </div>
+    </section>
+
     <!-- WORK -->
     <section class="section work" id="work">
       <div class="wrap">
@@ -313,11 +337,14 @@
           </article>
 
           <article class="case reveal">
-            <span class="case__kicker">Personal project · AI</span>
-            <h3>Wancry AI: my own workflow sidekick</h3>
-            <p>I got tired of blank briefs and scattered research tabs, so I built my own AI workflow assistant to take the grunt work and leave me the lines.</p>
-            <ul class="chips"><li>AI tools</li><li>Automation</li><li>Productivity</li></ul>
-            <button class="case__open" type="button" data-case="wancry">Read the case <span aria-hidden="true">→</span></button>
+            <span class="case__kicker">RaideX · Founder</span>
+            <h3>RaideX: my own self drive marketplace</h3>
+            <p>I'm building RaideX, where local hosts list their cars, bikes and EVs and people drive them. The site leads with one line: "Stop borrowing your cousin's car. Rent your neighbour's."</p>
+            <ul class="chips"><li>Founder</li><li>Marketplace</li><li>Brand voice</li></ul>
+            <div class="case__links">
+              <button class="case__open" type="button" data-case="raidex">Read the case <span aria-hidden="true">→</span></button>
+              <a class="case__open" href="https://raidex.in" target="_blank" rel="noopener">raidex.in <span aria-hidden="true">↗</span></a>
+            </div>
           </article>
         </div>
 
@@ -353,6 +380,14 @@
             </a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER -->
+    <section class="chapter" id="ch-skills" data-scene="keys" aria-label="SEO, Copy, CRM, Scripts">
+      <div class="chapter__sticky">
+        <span></span>
+        <div class="chapter__caption"><p class="chapter__line">SEO ✶ Copy ✶ CRM ✶ <em>Scripts</em></p></div>
       </div>
     </section>
 
@@ -462,13 +497,13 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/main.js?v=6" defer></script>
+  <script src="assets/main.js?v=7" defer></script>
   <script type="module">
     // Load the 3D type case only when motion is allowed and WebGL is there. The page works fully without it.
     const ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && (() => {
       try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
     })();
-    if (ok) import('./assets/type3d.js?v=6').catch(e => console.warn(e));
+    if (ok) import('./assets/type3d.js?v=7').catch(e => console.warn(e));
   </script>
 </body>
 </html>

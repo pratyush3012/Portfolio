@@ -651,7 +651,6 @@ main, .footer { position: relative; z-index: 1; }
 @media (max-width: 760px) {
   .has3d .about::before, .has3d .exp::before { background: linear-gradient(180deg, rgba(13,12,10,.6) 0, rgba(13,12,10,.6) calc(100% - 72vh), rgba(13,12,10,0) calc(100% - 58vh)); }
   .has3d .exp, .has3d .skills { background: rgba(21,19,15,.18); }
-  .has3d .about, .has3d .exp, .has3d .work, .has3d .skills { padding-bottom: calc(clamp(96px, 14vw, 180px) + 62vh); }
   .has3d .hero::before { background: linear-gradient(180deg, rgba(13,12,10,.9) 0%, rgba(13,12,10,.7) 45%, rgba(13,12,10,.25) 100%); }
   .has3d .typecase { height: 260vh; }
   .has3d .typecase__sticky { padding: 96px var(--pad) 13vh; }
@@ -680,3 +679,22 @@ main, .footer { position: relative; z-index: 1; }
   }
   .work .wrap, .skills .wrap { position: relative; }
 }
+
+/* ==========================================================
+   Chapter openers: a full screen 3D moment before each section
+   ========================================================== */
+.chapter { position: relative; padding: clamp(64px, 9vw, 110px) 0; text-align: center; }
+.chapter__sticky { display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 0 var(--pad); }
+.chapter__caption { text-shadow: 0 1px 2px rgba(13,12,10,.95), 0 0 22px rgba(13,12,10,.9), 0 0 60px rgba(13,12,10,.85); }
+.chapter__line { font-family: var(--serif); font-size: clamp(36px, 6vw, 92px); line-height: 1; letter-spacing: -.02em; }
+.chapter__line em { color: var(--accent); }
+.chapter__kicker { font-family: var(--mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--cream-2); }
+.chapter__rank { font-family: var(--serif); font-size: clamp(110px, 22vw, 300px); line-height: .9; letter-spacing: -.04em; color: var(--cream); margin: 6px 0 10px; }
+.has3d .chapter { height: 230vh; padding: 0; }
+.has3d .chapter__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 100px var(--pad) 9vh; pointer-events: none; }
+.has3d .chapter__caption { opacity: var(--p, 0); transform: translateY(calc((1 - var(--p, 0)) * 40px)) scale(calc(.94 + var(--p, 0) * .06)); filter: blur(calc((1 - var(--p, 0)) * 10px)); }
+.has3d #ch-work .chapter__sticky { justify-content: flex-start; padding-top: 90px; }
+.has3d #ch-work .chapter__sticky > span { display: none; }
+.case__links { display: flex; gap: 22px; flex-wrap: wrap; margin-top: auto; }
+.case__links .case__open { align-self: auto; }
+@media (max-width: 760px) { .has3d .chapter { height: 200vh; } }

@@ -599,6 +599,8 @@ main, .footer { position: relative; z-index: 1; }
   background: linear-gradient(90deg, rgba(13,12,10,.9) 0%, rgba(13,12,10,.6) 45%, rgba(13,12,10,0) 75%);
 }
 
+.has3d .exp, .has3d .skills { background: rgba(21,19,15,.42); }
+
 /* Type case section */
 .typecase { position: relative; padding: clamp(80px, 12vw, 140px) 0; }
 .typecase__sticky { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; padding: 0 var(--pad); }

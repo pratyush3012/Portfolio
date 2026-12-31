@@ -651,6 +651,7 @@ main, .footer { position: relative; z-index: 1; }
 @media (max-width: 760px) {
   .has3d .about::before, .has3d .exp::before { background: linear-gradient(180deg, rgba(13,12,10,.6) 0, rgba(13,12,10,.6) calc(100% - 72vh), rgba(13,12,10,0) calc(100% - 58vh)); }
   .has3d .exp, .has3d .skills { background: rgba(21,19,15,.18); }
+  .has3d .about, .has3d .exp, .has3d .work, .has3d .skills { padding-bottom: calc(clamp(96px, 14vw, 180px) + 62vh); }
   .has3d .hero::before { background: linear-gradient(180deg, rgba(13,12,10,.9) 0%, rgba(13,12,10,.7) 45%, rgba(13,12,10,.25) 100%); }
   .has3d .typecase { height: 260vh; }
   .has3d .typecase__sticky { padding: 96px var(--pad) 13vh; }

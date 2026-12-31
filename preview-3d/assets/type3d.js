@@ -193,8 +193,8 @@ function layout() {
 
   // Word targets: sample the word drawn on a canvas into a grid
   const zWord = 0;
-  const v = visible(zWord - 2.2);
-  const wordW = v.w * (portrait ? 0.9 : 0.78);
+  const v = visible(1.2);
+  const wordW = v.w * (portrait ? 0.92 : 0.74);
   const c = document.createElement('canvas');
   const fs = 220;
   const g = c.getContext('2d');
@@ -291,12 +291,12 @@ function frame(now) {
   const k = 1 - Math.exp(-dt * 6);
   smooth.a += (tgtA - smooth.a) * k; smooth.f += (tgtF - smooth.f) * k;
   smooth.s += (tgtS - smooth.s) * k; smooth.h += (pHero - smooth.h) * k; smooth.c += (tgtC - smooth.c) * k;
-  const A = smooth.a, F = smooth.f, S = smooth.s * (1 - smooth.c), C = smooth.c;
+  const C = smooth.c, A = smooth.a * (1 - C), F = smooth.f * (1 - C), S = smooth.s * (1 - C);
 
   // Canvas visibility: full in hero and type case, gone in the reading sections, a dim return at contact
-  const op = Math.max(1 - smooth.s * 1.15, C * 0.55);
+  const op = Math.max(1 - smooth.s * 1.15, C * (small() ? 0.22 : 0.42));
   canvas.style.opacity = op.toFixed(3);
-  if (caption) caption.style.setProperty('--p', map(pTC, 0.42, 0.62).toFixed(3));
+  if (caption) caption.style.setProperty('--p', (map(pTC, 0.42, 0.62) * (1 - map(smooth.s, 0, 0.35))).toFixed(3));
   if (eyebrowTC) eyebrowTC.style.setProperty('--p', map(y, tcTop - vh * 0.4, tcTop).toFixed(3));
   uniforms.uGlow.value = F;
   if (op < 0.005) return;
@@ -319,6 +319,8 @@ function frame(now) {
     // hero scroll pulls the cloud gently toward the centre
     const pull = smooth.h * 0.35 * (1 - C);
     cx = mix(cx, cx * 0.6, pull); cy = mix(cy, cy * 0.7, pull);
+    // at the contact section the blocks come back as a quiet cloud on the right, away from the text
+    if (C > 0) { cx = mix(cx, Math.abs(cx) * 0.85 + (small() ? 0 : 2.2), C); cz = mix(cz, cz - (small() ? 6 : 2.5), C); }
     const ai = ease(clamp((A * 1.45 - b.stag * 0.45)));
     const ax = mix(cx, b.word.x, ai), ay = mix(cy, b.word.y, ai), az = mix(cz, b.word.z, ai);
     // scatter after the type case

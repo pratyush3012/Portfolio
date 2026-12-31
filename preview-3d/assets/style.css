@@ -649,8 +649,34 @@ main, .footer { position: relative; z-index: 1; }
 .job__date { display: inline-block; }
 
 @media (max-width: 760px) {
-  .has3d .about::before, .has3d .exp::before { background: rgba(13,12,10,.55); }
+  .has3d .about::before, .has3d .exp::before { background: linear-gradient(180deg, rgba(13,12,10,.6) 0, rgba(13,12,10,.6) calc(100% - 72vh), rgba(13,12,10,0) calc(100% - 58vh)); }
+  .has3d .exp, .has3d .skills { background: rgba(21,19,15,.18); }
+  .has3d .about, .has3d .exp, .has3d .work, .has3d .skills { padding-bottom: calc(clamp(96px, 14vw, 180px) + 62vh); }
   .has3d .hero::before { background: linear-gradient(180deg, rgba(13,12,10,.9) 0%, rgba(13,12,10,.7) 45%, rgba(13,12,10,.25) 100%); }
   .has3d .typecase { height: 260vh; }
   .has3d .typecase__sticky { padding: 96px var(--pad) 13vh; }
+}
+
+/* ==========================================================
+   Desktop with 3D: content keeps a left column, the right side is a stage for the scene
+   ========================================================== */
+@media (min-width: 1000px) {
+  .has3d .about .wrap, .has3d .exp .wrap, .has3d .work .wrap, .has3d .skills .wrap { --col: min(62%, 760px); }
+  .has3d .section__head, .has3d .about__grid, .has3d .cases, .has3d .articles, .has3d .skills__grid, .has3d .edu { max-width: var(--col); }
+  .has3d .about__grid { grid-template-columns: 1fr; gap: 40px; }
+  .has3d .about__text { position: static; }
+  .has3d .arc { grid-template-columns: repeat(3, 1fr); padding-left: 0; }
+  .has3d .arc__line, .has3d .arc__card::before { display: none; }
+  .has3d .exp__grid { max-width: var(--wrap); grid-template-columns: min(62%, 760px); gap: 56px; }
+  .has3d .exp__aside { position: static; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; padding: 0; }
+  .has3d .cases { grid-template-columns: 1fr 1fr; }
+  .has3d .case--feature { grid-template-columns: 1fr; gap: 24px; }
+  .has3d .articles__grid { grid-template-columns: 1fr 1fr; }
+  .has3d .skill { background: rgba(13,12,10,.5); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .has3d .exp, .has3d .skills { background: rgba(21,19,15,.2); }
+  .has3d .exp::before, .has3d .about::before, .has3d .work::before, .has3d .skills::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(13,12,10,.92) 0%, rgba(13,12,10,.82) 45%, rgba(13,12,10,0) 62%);
+  }
+  .work .wrap, .skills .wrap { position: relative; }
 }

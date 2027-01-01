@@ -216,25 +216,6 @@
   }
 
 
-  /* ---- 10. Cursor that reads the page (desktop) ---- */
-  const cur = $('.cur');
-  if (cur && fine) {
-    document.documentElement.classList.add('has-cur');
-    const dot = $('.cur__dot', cur), ring = $('.cur__ring', cur), label = $('.cur__label', cur);
-    const dx = gsap.quickTo(dot, 'x', { duration: 0.08 }), dy = gsap.quickTo(dot, 'y', { duration: 0.08 });
-    const rx = gsap.quickTo(ring, 'x', { duration: 0.45, ease: 'power3' }), ry = gsap.quickTo(ring, 'y', { duration: 0.45, ease: 'power3' });
-    let lastLabel = '';
-    addEventListener('pointermove', e => {
-      dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY);
-      const t = e.target.closest && e.target.closest('a, button, .case, .bt, input, textarea, .bt-row');
-      let l = '';
-      if (t) { if (t.matches('input, textarea')) l = 'Type'; else if (t.matches('.case')) l = 'Read'; else if (t.matches('a, button')) l = 'Open'; else if (t.matches('.bt-row')) l = 'Hover'; else l = 'Scroll'; }
-      if (l !== lastLabel) { lastLabel = l; label.textContent = l; cur.classList.toggle('big', !!l); cur.classList.toggle('txt', l === 'Type'); }
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => cur.classList.add('out'));
-    document.addEventListener('pointerenter', () => cur.classList.remove('out'));
-  }
-
   /* ---- 11. Buttons lean toward the pointer (desktop) ---- */
   if (fine) $$('.btn').forEach(b => {
     const bx = gsap.quickTo(b, 'x', { duration: 0.4, ease: 'power3' }), by = gsap.quickTo(b, 'y', { duration: 0.4, ease: 'power3' });

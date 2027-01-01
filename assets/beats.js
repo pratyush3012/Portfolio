@@ -40,6 +40,10 @@
     $$('.bt-rank__pages span:last-child').forEach(s => s.classList.add('on'));
     $('.bt-rank__fill').style.setProperty('--r', '150%');
     $('.bt-past__run').style.opacity = 0;
+    const ty = $('#btType'); if (ty) ty.textContent = "Trevor Zegras makes a young fan's day";
+    const sp = $('.bt-stamp'); if (sp) sp.style.opacity = 1;
+    $$('.bt-step').forEach(el => el.classList.add('on'));
+    const rg = $('.bt-ring'); if (rg) rg.style.display = 'none';
   };
   if (reduce || !window.gsap || !window.ScrollTrigger) { finalState(); return; }
   gsap.registerPlugin(ScrollTrigger);
@@ -100,8 +104,8 @@
     .to('.bt-mil__say span', { color: '#f3ede2', stagger: 0.07, duration: 0.08 }, 1.2)
     .to('.bt-mil__say .bt-o', { color: '#ff5a1f', duration: 0.1 }, 1.65)
     // the swipe words get tugged left and snap back: nobody swiped them away
-    .to('.bt-mil__say .bt-o', { x: () => -innerWidth * 0.12, rotate: -4, duration: 0.2, ease: 'power2.out' }, 1.8)
-    .to('.bt-mil__say .bt-o', { x: 0, rotate: 0, duration: 0.35, ease: 'elastic.out(1.2,0.35)' }, 2.0)
+    .to('.bt-mil__say .bt-o', { x: () => -innerWidth * 0.04, y: -18, rotate: -6, duration: 0.2, ease: 'power2.out' }, 1.8)
+    .to('.bt-mil__say .bt-o', { x: 0, y: 0, rotate: 0, duration: 0.35, ease: 'elastic.out(1.2,0.35)' }, 2.0)
     .to({}, { duration: 0.35 });
 
   /* ---- 4. Money: old number struck and dropped, new one lands hard ---- */
@@ -124,11 +128,97 @@
     .to('.bt-past__end .bt-line--a .bt-c', { yPercent: 0, stagger: 0.025, duration: 0.3, ease: 'expo.out' }, 1.2)
     .to({}, { duration: 0.35 });
 
+
+  /* ---- 6. Newsroom: headline typed on a deadline, then stamped ---- */
+  const feed = $('.bt-news__feed');
+  if (feed) {
+    let fh = ''; for (let i = 0; i < 46; i++) fh += '<i style="width:' + (30 + Math.random() * 65).toFixed(0) + '%"></i>';
+    feed.innerHTML = fh;
+    const headline = "Trevor Zegras makes a young fan's day", typeEl = $('#btType'), clockEl = $('#btClock'), clockBox = $('.bt-news__clock');
+    const st = { n: 0, c: 0 };
+    const two = v => String(v).padStart(2, '0');
+    const paintNews = () => {
+      typeEl.textContent = headline.slice(0, Math.round(st.n));
+      const left = Math.round(900 - st.c * 853);
+      clockEl.textContent = '00:' + two(Math.floor(left / 60)) + ':' + two(left % 60);
+      clockBox.classList.toggle('hot', left < 120);
+    };
+    paintNews();
+    gsap.timeline({ scrollTrigger: { trigger: '.bt-news', start: 'top top', end: '+=240%', pin: true, scrub: 0.6, anticipatePin: 1 } })
+      .fromTo(feed, { y: 0 }, { y: () => -innerHeight * 0.5, duration: 2.4, ease: 'none' }, 0)
+      .from('.bt-news__kick', { opacity: 0, y: 20, duration: 0.15 }, 0)
+      .to(st, { c: 1, duration: 1.9, ease: 'none', onUpdate: paintNews }, 0)
+      .to(st, { n: headline.length, duration: 1.2, ease: 'none', onUpdate: paintNews }, 0.15)
+      .from('.bt-news__note', { opacity: 0, y: 24, duration: 0.2 }, 1.35)
+      .fromTo('.bt-stamp', { opacity: 0, scale: 3.2, rotate: -28 }, { opacity: 1, scale: 1, rotate: -10, duration: 0.25, ease: 'power4.in' }, 1.6)
+      .fromTo('.bt-news__in', { x: 0 }, { keyframes: { x: [0, -10, 9, -5, 3, 0] }, duration: 0.15 }, 1.85)
+      .to({}, { duration: 0.4 });
+  }
+
+  /* ---- 7. Notification storm, then the one that lands ---- */
+  const field = $('.bt-storm__field');
+  if (field) {
+    const count = innerWidth < 760 ? 16 : 30, labels = ['WhatsApp', 'SMS', 'Push', 'New for you ✨', 'Email'];
+    let ph = '';
+    for (let i = 0; i < count; i++) ph += '<div class="bt-pill"><span class="ic">' + (i % 3 ? '◎' : '✓') + '</span><span class="tx"><b>' + labels[i % labels.length] + '</b><i style="width:' + (55 + Math.random() * 40).toFixed(0) + '%"></i></span></div>';
+    field.innerHTML = ph;
+    const pills = $$('.bt-pill', field).map(el => ({ el, tx: (Math.random() - .5) * 0.86, ty: (Math.random() - .5) * 0.7, r: (Math.random() - .5) * 40, a: Math.random() * Math.PI * 2 }));
+    pills.forEach(p => gsap.set(p.el, { xPercent: -50, yPercent: -50, x: () => Math.cos(p.a) * innerWidth, y: () => Math.sin(p.a) * innerHeight, rotate: p.r * 2, opacity: 0, scale: 0.7 }));
+    const tl7 = gsap.timeline({ scrollTrigger: { trigger: '.bt-storm', start: 'top top', end: '+=240%', pin: true, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true } })
+      .from('.bt-storm__h1', { opacity: 0, y: 30, duration: 0.2 }, 0);
+    pills.forEach((p, i) => tl7.to(p.el, { x: () => p.tx * innerWidth, y: () => p.ty * innerHeight, rotate: p.r, opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' }, 0.05 + i * (0.8 / count)));
+    tl7.to('.bt-storm__h1', { opacity: 0, y: -30, duration: 0.2 }, 1.2);
+    pills.forEach((p, i) => tl7.to(p.el, { y: () => p.ty * innerHeight + innerHeight * 0.9, rotate: p.r * 3, opacity: 0, duration: 0.45, ease: 'power2.in' }, 1.15 + Math.random() * 0.25));
+    tl7.from('.bt-storm__one', { opacity: 0, scale: 0.4, duration: 0.3, ease: 'back.out(2)' }, 1.5)
+      .from('.bt-storm__h2', { opacity: 0, y: 30, duration: 0.25 }, 1.7)
+      .to({}, { duration: 0.35 });
+  }
+
+  /* ---- 8. Brief to launch, sideways ---- */
+  const track = $('.bt-launch__track');
+  if (track) {
+    const steps = $$('.bt-step', track), lineI = $('.bt-launch__line');
+    const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+    gsap.timeline({ scrollTrigger: { trigger: '.bt-launch', start: 'top top', end: () => '+=' + (dist() + innerHeight * 0.8), pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: s => { lineI.style.setProperty('--prog', Math.min(1, s.progress * 1.18).toFixed(3)); steps.forEach(el => { const r = el.getBoundingClientRect(); el.classList.toggle('on', r.left < innerWidth * 0.62); }); } } })
+      .fromTo(track, { x: () => innerWidth * 0.3 }, { x: () => -dist(), duration: 1, ease: 'none' }, 0)
+      .from('.bt-launch__say', { opacity: 0, y: 24, duration: 0.15 }, 0.85);
+  }
+
+  /* ---- 9. Toolkit drum: tool names roll past like a combination lock ---- */
+  const wheel = $('.bt-ring__wheel');
+  if (wheel) {
+    const words = wheel.dataset.words.split('|');
+    wheel.innerHTML = words.map(w => '<span>' + w + '</span>').join('');
+    const spans = $$('span', wheel), step = 360 / spans.length;
+    const place = () => { const f = parseFloat(getComputedStyle(spans[0]).fontSize) || 80; const R = f * 1.12 * spans.length / (2 * Math.PI); spans.forEach((sp, i) => { sp.style.transform = 'rotateX(' + (-i * step) + 'deg) translateZ(' + R.toFixed(1) + 'px) translate(-50%,-50%)'; }); };
+    place(); addEventListener('resize', place);
+    const rot = { x: 0 }; let tilt = 0, tiltT = 0;
+    if (fine) $('.bt-ring').addEventListener('pointermove', e => { tiltT = (e.clientX / innerWidth - 0.5) * 24; });
+    gsap.timeline({ scrollTrigger: { trigger: '.bt-ring', start: 'top top', end: '+=220%', pin: true, scrub: 0.8, anticipatePin: 1 } })
+      .from('.bt-ring__k', { opacity: 0, y: 20, duration: 0.1 }, 0)
+      .fromTo(rot, { x: 0 }, { x: -(360 + step * 3), duration: 1, ease: 'power1.inOut' }, 0);
+    gsap.ticker.add(() => {
+      tilt += (tiltT - tilt) * 0.08;
+      wheel.style.transform = 'rotateY(' + tilt.toFixed(2) + 'deg) rotateX(' + (-rot.x).toFixed(2) + 'deg)';
+      spans.forEach((sp, i) => {
+        let a = ((i * step + rot.x) % 360 + 540) % 360 - 180;
+        const c = Math.cos(a * Math.PI / 180);
+        sp.style.opacity = Math.max(0, 0.12 + 0.88 * c).toFixed(3);
+        sp.classList.toggle('on', Math.abs(a) < step / 2);
+      });
+    });
+  }
+
+  // pins were made out of page order, so put them back in order before measuring
+  ScrollTrigger.sort();
+  ScrollTrigger.refresh();
+
   // big type leans with scroll speed
-  const lean = gsap.quickTo($$('.bt-title, .bt-rank__num, .bt-odo, .bt-money__new, .bt-past__end'), 'skewY', { duration: 0.5, ease: 'power3' });
+  const lean = gsap.quickTo($$('.bt-title, .bt-rank__num, .bt-odo, .bt-money__new, .bt-past__end, .bt-news__head'), 'skewY', { duration: 0.5, ease: 'power3' });
   gsap.ticker.add(() => lean(gsap.utils.clamp(-6, 6, vel / -300)));
 
   addEventListener('load', () => ScrollTrigger.refresh());
-  new MutationObserver(() => ScrollTrigger.refresh()).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(() => { ScrollTrigger.sort(); ScrollTrigger.refresh(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
 })();

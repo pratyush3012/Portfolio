@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..900&family=JetBrains+Mono:wght@400;500&display=swap" />
   <link rel="preload" as="image" href="assets/pratyush.webp" type="image/webp" />
-  <link rel="stylesheet" href="assets/style.css?v=9" />
+  <link rel="stylesheet" href="assets/style.css?v=10" />
   <script>
     // Hide animated elements only when motion is allowed; failsafe reveals them if scripts never run.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -66,11 +66,11 @@
             <span class="pulse" aria-hidden="true"></span>
             Pratyush Sharma · Senior Content Writer · New Delhi
           </p>
-          <h1 class="hero__title" aria-label="Copy that ranks on Google. And lands in the cart.">
+          <h1 class="hero__title" aria-label="Copy that ranks on Google and lands in the cart">
             <span class="line"><span class="word">Copy</span> <span class="word">that</span> <em class="word accent">ranks</em></span>
-            <span class="line"><span class="word">on</span> <span class="word">Google.</span></span>
+            <span class="line"><span class="word">on</span> <span class="word">Google</span></span>
             <span class="line"><span class="word">And</span> <span class="word">lands</span> <span class="word">in</span></span>
-            <span class="line"><em class="word">the cart.</em></span>
+            <span class="line"><em class="word">the cart</em></span>
           </h1>
           <p class="hero__lede" data-hero>
             Most brand copy gets scrolled past. Over 3 years, from newsroom deadlines to D2C wellness and CRM funnels, I've learned how to write the
@@ -143,9 +143,21 @@
     <section class="typecase" id="typecase" aria-label="One obsession: attention">
       <div class="typecase__sticky">
         <p class="eyebrow typecase__eyebrow"><span class="typecase__dot" aria-hidden="true"></span> The type case</p>
-        <p class="typecase__fallback" aria-hidden="true">Attention.</p>
-        <p class="typecase__caption">Hundreds of letters. <em>One word that matters.</em></p>
+        <p class="typecase__fallback" aria-hidden="true">Attention</p>
+        <p class="typecase__caption">Hundreds of letters<br /><em>One word that matters</em></p>
       </div>
+    </section>
+
+    <!-- BEAT: newsroom headline on a deadline -->
+    <section class="bt bt-news" aria-hidden="true">
+      <div class="bt-news__feed"></div>
+      <div class="bt-news__top"><p class="bt-mono"><b>Sportskeeda</b> · NHL desk</p><p class="bt-news__clock"><span class="bt-mono">Deadline</span><b id="btClock">00:15:00</b></p></div>
+      <div class="bt-news__in">
+        <p class="bt-mono bt-news__kick">Breaking · NHL</p>
+        <h2 class="bt-news__head"><span id="btType"></span><i class="bt-caret"></i></h2>
+        <p class="bt-news__note">A weak headline meant <em>zero clicks</em></p>
+      </div>
+      <div class="bt-stamp">Published</div>
     </section>
 
     <!-- ABOUT -->
@@ -155,7 +167,7 @@
         <div class="about__grid">
           <div class="about__text">
           <p class="about__statement" id="statement">
-          Nobody reads a product page for fun. They're distracted, skeptical, and one boring sentence away from closing the tab.
+          Nobody reads a product page for fun | They're distracted, skeptical, and one boring sentence away from closing the tab
           </p>
           <p class="about__more reveal">
           I learned to hold attention in a live sports newsroom, where a weak headline meant zero clicks. Since then I've carried that impatience into higher-education data, CRM campaigns and SEO for an Ayurvedic D2C brand. Different niches, same job: say something true, say it sharp, and make the next click obvious.
@@ -168,7 +180,7 @@
             <article class="arc__card reveal">
               <header><span class="arc__org">Sportskeeda</span><span class="arc__when">2023 to 2025</span></header>
               <p class="arc__live"><i aria-hidden="true"></i>NHL · Deadline</p>
-              <p class="arc__headline">Hook the fan in the first two lines.</p>
+              <p class="arc__headline">Hook the fan in the first two lines</p>
               <p class="arc__note">NHL news and features, written for search and for speed.</p>
             </article>
 
@@ -201,8 +213,8 @@
     <section class="bt bt-desks" aria-hidden="true">
       <div class="bt-desks__pin">
         <p class="bt-mono">Since Oct 2023</p>
-        <h2 class="bt-title"><span class="bt-line" data-bt-split>Three years.</span><span class="bt-line bt-line--o" data-bt-split>Four desks.</span></h2>
-        <p class="bt-desks__sub">Every desk taught me <em>one thing.</em></p>
+        <h2 class="bt-title"><span class="bt-line" data-bt-split>Three years</span><span class="bt-line bt-line--o" data-bt-split>Four desks</span></h2>
+        <p class="bt-desks__sub">Every desk taught me <em>one thing</em></p>
       </div>
       <div class="bt-rows">
         <div class="bt-row" data-dir="1" data-words="SPEED|NHL NEWS|DEADLINES"><p class="bt-mono"><b>Sportskeeda</b> Oct 2023 to Jan 2025</p><div class="bt-track"></div></div>
@@ -217,7 +229,7 @@
       <div class="wrap exp__grid">
         <div class="exp__aside">
           <p class="eyebrow reveal">02 / Experience</p>
-          <h2 class="h2 h2--sm reveal">Three years. Four desks. <em>One obsession: attention.</em></h2>
+          <h2 class="h2 h2--sm reveal">Three years<br />Four desks<br /><em>One obsession: attention</em></h2>
           <p class="exp__note reveal">From breaking NHL news on tight newsroom deadlines to scaling D2C SEO and retention revenue.</p>
           <p class="exp__side reveal"><span>On the side</span> Freelance web developer &amp; video editor: website copy, responsive sites, promo videos and scripts for small businesses.</p>
         </div>
@@ -280,17 +292,25 @@
           <p class="bt-mono">Cura · Google rank</p>
           <div class="bt-rank__num"><span class="bt-rank__hash">#</span><span class="bt-reel"><span class="bt-reel__in"></span></span></div>
           <p class="bt-rank__pages"><span>Page 3</span><span>Page 2</span><span>Page 1</span></p>
-          <p class="bt-rank__cap" data-bt-split>Page three to top five.</p>
+          <p class="bt-rank__cap" data-bt-split>Page three to top five</p>
         </div>
       </div>
       <div class="bt-rank__layer bt-rank__fill"></div>
+    </section>
+
+    <!-- BEAT: a storm of notifications, then the one that lands -->
+    <section class="bt bt-storm" aria-hidden="true">
+      <p class="bt-storm__h bt-storm__h1">Everyone mutes <em>brand notifications</em></p>
+      <div class="bt-storm__field"></div>
+      <div class="bt-storm__one"><span class="ic">◎</span><span><b>New for you ✨</b>Written for one segment, not everyone</span><small>now</small></div>
+      <p class="bt-storm__h bt-storm__h2">So I wrote for <em>one segment</em>, not everyone</p>
     </section>
 
     <section class="bt bt-mil" aria-hidden="true">
       <div class="bt-mil__in">
         <p class="bt-mono">Horocosmo · WhatsApp, SMS and push</p>
         <div class="bt-odo" data-value="1,000,000"></div>
-        <p class="bt-mil__say"><span>messages</span> <span>people</span> <span>didn't</span> <span>instantly</span> <span class="bt-o">swipe</span> <span class="bt-o">away.</span></p>
+        <p class="bt-mil__say"><span>messages</span> <span>people</span> <span>didn't</span> <span>instantly</span> <span class="bt-o">swipe</span> <span class="bt-o">away</span></p>
       </div>
     </section>
 
@@ -298,7 +318,21 @@
       <div class="bt-money__in">
         <p class="bt-mono">Horocosmo · monthly recharge revenue</p>
         <span class="bt-money__old">₹1.5 to 2 lakh<i></i></span>
-        <span class="bt-money__new"><span data-bt-split>₹3 lakh</span><em>a month.</em></span>
+        <span class="bt-money__new"><span data-bt-split>₹3 lakh</span><em>a month</em></span>
+      </div>
+    </section>
+
+    <!-- BEAT: Health+ from brief to launch, sideways -->
+    <section class="bt bt-launch" aria-hidden="true">
+      <div class="bt-launch__head"><p class="bt-mono"><b>Cura</b> · Health+ launch</p><p class="bt-launch__say">Built from scratch, <em>in one brand voice</em></p></div>
+      <div class="bt-launch__track">
+        <div class="bt-launch__line"><i></i></div>
+        <div class="bt-step"><small>01</small><span>Brief</span></div>
+        <div class="bt-step"><small>02</small><span>Product pages</span></div>
+        <div class="bt-step"><small>03</small><span>Website content</span></div>
+        <div class="bt-step"><small>04</small><span>Amazon A+</span></div>
+        <div class="bt-step"><small>05</small><span>Video scripts</span></div>
+        <div class="bt-step bt-step--end"><small>06</small><span>Launch</span></div>
       </div>
     </section>
 
@@ -307,7 +341,7 @@
       <div class="wrap">
         <div class="section__head">
           <p class="eyebrow reveal">03 / Selected work</p>
-          <h2 class="h2 reveal">Copy that <em>moved the needle.</em></h2>
+          <h2 class="h2 reveal">Copy that <em>moved the needle</em></h2>
         </div>
 
         <div class="cases">
@@ -402,12 +436,18 @@
       </div>
     </section>
 
+    <!-- BEAT: the toolkit on a turning ring -->
+    <section class="bt bt-ring" aria-hidden="true">
+      <p class="bt-mono bt-ring__k">The toolkit</p>
+      <div class="bt-ring__stage"><div class="bt-ring__wheel" data-words="CleverTap|Netcore|Branch|Google Analytics|Excel|Google Sheets|Keyword research|Brand voice|Push copy|Reel scripts|A+ content|SEO"></div></div>
+    </section>
+
     <!-- SKILLS -->
     <section class="section skills" id="skills">
       <div class="wrap">
         <div class="section__head">
           <p class="eyebrow reveal">04 / Toolkit</p>
-          <h2 class="h2 reveal">What's in <em>the toolkit.</em></h2>
+          <h2 class="h2 reveal">What's in <em>the toolkit</em></h2>
         </div>
         <div class="skills__grid">
           <div class="skill reveal">
@@ -441,7 +481,7 @@
     <section class="bt bt-past" aria-hidden="true">
       <div class="bt-past__in">
         <p class="bt-past__run">Most brand copy gets scrolled past. Most brand copy gets scrolled past.</p>
-        <h2 class="bt-past__end"><span class="bt-line" data-bt-split>Let's write the kind</span><span class="bt-line bt-line--a" data-bt-split>people stop for.</span></h2>
+        <h2 class="bt-past__end"><span class="bt-line" data-bt-split>Let's write the kind</span><span class="bt-line bt-line--a" data-bt-split>people stop for</span></h2>
       </div>
     </section>
 
@@ -451,7 +491,7 @@
         <p class="eyebrow reveal">05 / Contact</p>
         <h2 class="contact__title">
           <span class="line"><span class="word">Got</span> <span class="word">a</span> <span class="word">brief?</span></span>
-          <span class="line"><em class="word">Let's make it convert.</em></span>
+          <span class="line"><em class="word">Let's make it convert</em></span>
         </h2>
         <p class="contact__sub reveal">Got a page that isn't converting, a launch with no voice, or a brief that needs sharper teeth? Pick how you want to reach me.</p>
 
@@ -516,14 +556,14 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/main.js?v=9" defer></script>
-  <script src="assets/beats.js?v=9" defer></script>
+  <script src="assets/main.js?v=10" defer></script>
+  <script src="assets/beats.js?v=10" defer></script>
   <script type="module">
     // Load the 3D type case only when motion is allowed and WebGL is there. The page works fully without it.
     const ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && (() => {
       try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
     })();
-    if (ok) import('./assets/type3d.js?v=9').catch(e => console.warn(e));
+    if (ok) import('./assets/type3d.js?v=10').catch(e => console.warn(e));
   </script>
 </body>
 </html>

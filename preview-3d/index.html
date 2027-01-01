@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..900&family=JetBrains+Mono:wght@400;500&display=swap" />
   <link rel="preload" as="image" href="assets/pratyush.webp" type="image/webp" />
-  <link rel="stylesheet" href="assets/style.css?v=10" />
+  <link rel="stylesheet" href="assets/style.css?v=11" />
   <script>
     // Hide animated elements only when motion is allowed; failsafe reveals them if scripts never run.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -214,7 +214,7 @@
     <section class="bt bt-desks" aria-hidden="true">
       <div class="bt-desks__pin">
         <p class="bt-mono">Since Oct 2023</p>
-        <h2 class="bt-title"><span class="bt-line" data-bt-split>Three years</span><span class="bt-line bt-line--o" data-bt-split>Four desks</span></h2>
+        <h2 class="bt-title"><span class="bt-line" data-bt-split>Four desks</span><span class="bt-line bt-line--o" data-bt-split>Four lessons</span></h2>
         <p class="bt-desks__sub">Every desk taught me <em>one thing</em></p>
       </div>
       <div class="bt-rows">
@@ -546,7 +546,9 @@
     </div>
   </dialog>
 
+  <div class="cur" aria-hidden="true"><i class="cur__dot"></i><span class="cur__ring"><b class="cur__label"></b></span></div>
   <footer class="footer">
+    <div class="fmark" aria-hidden="true"><span class="fmark__word" data-bt-split>Pratyush</span></div>
     <div class="wrap footer__inner">
       <p>© <span id="year">2026</span> Pratyush Sharma</p>
       <p class="footer__mid">Written, designed &amp; built in New Delhi · <a href="https://github.com/pratyush3012" target="_blank" rel="noopener">GitHub</a></p>
@@ -557,14 +559,14 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/main.js?v=10" defer></script>
-  <script src="assets/beats.js?v=10" defer></script>
+  <script src="assets/main.js?v=11" defer></script>
+  <script src="assets/beats.js?v=11" defer></script>
   <script type="module">
     // Load the 3D type case only when motion is allowed and WebGL is there. The page works fully without it.
     const ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && (() => {
       try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
     })();
-    if (ok) import('./assets/type3d.js?v=10').catch(e => console.warn(e));
+    if (ok) import('./assets/type3d.js?v=11').catch(e => console.warn(e));
   </script>
 </body>
 </html>

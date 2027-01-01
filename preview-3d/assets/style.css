@@ -792,3 +792,30 @@ main, .footer { position: relative; z-index: 1; }
   .bt-ring__wheel span { -webkit-text-stroke-width: 1px; font-size: 9.5vw; }
   .bt-ring__stage::before { top: calc(50% - 6vw); } .bt-ring__stage::after { top: calc(50% + 6vw); }
 }
+
+
+/* glitch fixes */
+@media (max-width: 760px) { .bt-news__head { min-height: 3.05em; } }
+
+/* cursor that reads the page */
+.cur { display: none; }
+.has-cur .cur { display: block; position: fixed; inset: 0; pointer-events: none; z-index: 200; }
+.has-cur .cur.out { opacity: 0; }
+.cur__dot { position: fixed; left: 0; top: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--accent); }
+.cur__ring { position: fixed; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 1.5px solid rgba(255,90,31,.7); display: grid; place-items: center; transition: width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease), background .35s, border-color .35s; }
+.cur__label { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); opacity: 0; transition: opacity .2s; }
+.cur.big .cur__ring { width: 78px; height: 78px; margin: -39px 0 0 -39px; background: var(--accent); border-color: var(--accent); }
+.cur.big .cur__label { opacity: 1; }
+.cur.big .cur__dot { opacity: 0; }
+.cur.txt .cur__ring { width: 4px; height: 30px; margin: -15px 0 0 -2px; border-radius: 2px; }
+.cur.txt .cur__label { opacity: 0; }
+
+/* highlighter */
+.hl { background: linear-gradient(transparent 58%, rgba(255,90,31,.42) 58%, rgba(255,90,31,.42) 92%, transparent 92%) no-repeat 0 0 / var(--hl, 0%) 100%; padding: 0 .08em; }
+
+/* footer wordmark */
+.fmark { overflow: hidden; text-align: center; padding: 6vh 0 0; line-height: .78; }
+.fmark__word { display: inline-block; font-weight: 900; text-transform: uppercase; letter-spacing: -.055em; font-size: 17vw; white-space: nowrap; }
+.fmark .bt-c { color: transparent; -webkit-text-stroke: 1.5px rgba(243,237,226,.35); background: linear-gradient(90deg, var(--accent) 50%, transparent 50%) no-repeat; background-size: 200% 100%; background-position: var(--f, 100%) 0; -webkit-background-clip: text; background-clip: text; font-variation-settings: "wght" var(--wg, 900); letter-spacing: .005em; }
+
+.has-cur, .has-cur * { cursor: none !important; }

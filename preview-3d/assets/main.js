@@ -15,7 +15,7 @@
   const statement = $('#statement');
   if (statement) {
     statement.innerHTML = statement.textContent.trim().split(/\s+/)
-      .map(w => `<span class="w">${w}</span>`).join(' ');
+      .map(w => w === '|' ? '<br />' : `<span class="w">${w}</span>`).join(' ');
   }
 
   /* ---------- Mobile menu ---------- */

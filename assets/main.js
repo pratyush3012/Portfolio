@@ -15,7 +15,7 @@
   const statement = $('#statement');
   if (statement) {
     statement.innerHTML = statement.textContent.trim().split(/\s+/)
-      .map(w => `<span class="w">${w}</span>`).join(' ');
+      .map(w => w === '|' ? '<br />' : `<span class="w">${w}</span>`).join(' ');
   }
 
   /* ---------- Mobile menu ---------- */
@@ -119,20 +119,20 @@
       ],
       chips: ['CleverTap', 'Netcore', 'Branch', 'Segmentation'],
     },
-    wancry: {
-      kicker: 'Personal project · AI',
-      title: 'Wancry AI: my own workflow sidekick',
+    raidex: {
+      kicker: 'RaideX · Founder',
+      title: 'RaideX: my own self drive marketplace',
       rows: [
-        ['The idea', 'A writer spends a lot of time on work that is not writing. I wanted an assistant to take some of that off my plate.'],
-        ['What I built', 'Designed and developed an AI-powered personal assistant for workflow automation, productivity and task management.'],
-        ['Why it matters', 'I use AI writing and research tools every day, and building one taught me where they help and where a human writer still has to step in.'],
+        ['The idea', 'Renting a car usually means rental counter queues and worn out fleet cars. RaideX lets local hosts list their own cars, bikes and EVs, and lets people drive them.'],
+        ['What I\'m building', 'A marketplace where every listing is reviewed before it goes live, the full price shows before you pay, and photos are taken at every handover. The first planned cities are Delhi NCR, Bengaluru, Mumbai, Pune and Jaipur.'],
+        ['Where it stands', 'Early access. The website is live at raidex.in and the app is coming soon.'],
       ],
-      chips: ['AI tools', 'Automation', 'Productivity'],
+      chips: ['Founder', 'Marketplace', 'Brand voice', 'Website copy'],
     },
   };
   const modal = $('#caseModal');
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  $$('.case__open').forEach(btn => btn.addEventListener('click', () => {
+  $$('button.case__open').forEach(btn => btn.addEventListener('click', () => {
     const c = CASES[btn.dataset.case];
     $('#caseKicker').textContent = c.kicker;
     $('#caseTitle').textContent = c.title;
@@ -244,6 +244,7 @@
   gsap.to('.hero__visual', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   /* ---------- Generic reveals ---------- */
+  $$('.case.reveal').forEach(c => c.classList.toggle('reveal', false));
   ScrollTrigger.batch('.reveal', {
     start: 'top 96%',
     once: true,
@@ -288,6 +289,77 @@
     y: 0, duration: 1.2, stagger: 0.08, ease: 'expo.out',
     scrollTrigger: { trigger: '.contact__title', start: 'top 85%', once: true },
   });
+
+  /* =========================================================
+     Writer's desk motion
+     ========================================================= */
+  const fine = matchMedia('(pointer: fine)').matches;
+
+  // Case cards are laid down like pages on a desk as they scroll in
+  $$('.case').forEach(card => {
+    gsap.fromTo(card,
+      { rotationX: 62, y: 120, z: -80, opacity: 0, transformOrigin: '50% 100%' },
+      { rotationX: 0, y: 0, z: 0, opacity: 1, ease: 'power2.out', immediateRender: true,
+        scrollTrigger: { trigger: card, start: 'top 100%', end: 'top 64%', scrub: 0.6 } });
+    if (fine) {
+      const ry = gsap.quickTo(card, 'rotationY', { duration: 0.7, ease: 'power3' });
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        ry(((e.clientX - r.left) / r.width - 0.5) * 7);
+      });
+      card.addEventListener('pointerleave', () => ry(0));
+    }
+  });
+
+  // A hand drawn redline under the last accent word of each heading
+  $$('.h2 em').forEach(em => {
+    const parts = em.textContent.trim().split(' ');
+    const lastWord = parts.pop();
+    em.innerHTML = (parts.length ? parts.join(' ') + ' ' : '') +
+      `<span class="redline">${lastWord}<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1,6.5 C18,2.5 36,8.5 55,5 S86,2.5 99,5.5" /></svg></span>`;
+    const path = $('path', em);
+    gsap.set(path, { strokeDasharray: 1, strokeDashoffset: 1 });
+    gsap.to(path, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: em, start: 'top 88%', end: 'top 58%', scrub: 0.4 } });
+  });
+
+  // Section labels type themselves out, caret and all
+  $$('.section .eyebrow').forEach(el => {
+    const full = el.textContent.trim();
+    el.textContent = '';
+    el.classList.add('typed');
+    ScrollTrigger.create({
+      trigger: el.parentElement, start: 'top 88%', once: true,
+      onEnter: () => {
+        let i = 0;
+        const tick = () => {
+          el.textContent = full.slice(0, ++i);
+          if (i < full.length) setTimeout(tick, 34 + Math.random() * 46);
+          else el.classList.add('done');
+        };
+        tick();
+      },
+    });
+  });
+
+  // Dates land like an ink stamp
+  $$('.job__date, .arc__when').forEach(d => {
+    gsap.fromTo(d, { scale: 1.7, rotation: -9, opacity: 0, transformOrigin: d.classList.contains('arc__when') ? '100% 50%' : '0% 50%' },
+      { scale: 1, rotation: 0, opacity: 1, duration: 0.55, ease: 'back.out(2.4)',
+        scrollTrigger: { trigger: d, start: 'top 90%', once: true } });
+  });
+
+  // The marquee leans with your scroll speed
+  const mqSpans = $$('.marquee span, .marquee b');
+  if (mqSpans.length) {
+    const skew = gsap.quickTo(mqSpans, 'skewX', { duration: 0.5, ease: 'power3' });
+    let settle;
+    ScrollTrigger.create({
+      onUpdate: self => {
+        skew(gsap.utils.clamp(-14, 14, self.getVelocity() / -260));
+        clearTimeout(settle); settle = setTimeout(() => skew(0), 120);
+      },
+    });
+  }
 
   addEventListener('load', () => ScrollTrigger.refresh());
 })();

@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..900&family=JetBrains+Mono:wght@400;500&display=swap" />
   <link rel="preload" as="image" href="assets/pratyush.webp" type="image/webp" />
-  <link rel="stylesheet" href="assets/style.css?v=12" />
+  <link rel="stylesheet" href="assets/style.css?v=13" />
   <script>
     // Hide animated elements only when motion is allowed; failsafe reveals them if scripts never run.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -302,8 +302,8 @@
     <section class="bt bt-storm" aria-hidden="true">
       <p class="bt-storm__h bt-storm__h1">Everyone mutes <em>brand notifications</em></p>
       <div class="bt-storm__field"></div>
-      <div class="bt-storm__one"><span class="ic">◎</span><span><b>New for you ✨</b>Written for one segment, not everyone</span><small>now</small></div>
-      <p class="bt-storm__h bt-storm__h2">So I wrote for <em>one segment</em>, not everyone</p>
+      <div class="bt-storm__one"><span class="ic">◎</span><span><b>New for you ✨</b>Too good to swipe away</span><small id="btSeen">now</small><i class="bt-tap"></i></div>
+      <p class="bt-storm__h bt-storm__h2">So I wrote the ones people <em>actually read and tap</em></p>
     </section>
 
     <section class="bt bt-mil" aria-hidden="true">
@@ -436,10 +436,14 @@
       </div>
     </section>
 
-    <!-- BEAT: the toolkit on a turning ring -->
-    <section class="bt bt-ring" aria-hidden="true">
-      <p class="bt-mono bt-ring__k">The toolkit</p>
-      <div class="bt-ring__stage"><div class="bt-ring__wheel" data-words="CleverTap|Netcore|Branch|Google Analytics|Excel|Google Sheets|Keyword research|Brand voice|Push copy|Reel scripts|A+ content|SEO"></div></div>
+    <!-- BEAT: the toolkit, typed on a keyboard -->
+    <section class="bt bt-keys" aria-hidden="true">
+      <div class="bt-keys__screen">
+        <p class="bt-mono">The toolkit</p>
+        <div class="bt-keys__type"><span id="btKeyType"></span><i class="bt-caret"></i></div>
+        <p class="bt-keys__log" id="btKeyLog"></p>
+      </div>
+      <div class="bt-keys__deck"><div class="bt-keys__board" id="btKeys"></div></div>
     </section>
 
     <!-- SKILLS -->
@@ -557,14 +561,14 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/main.js?v=12" defer></script>
-  <script src="assets/beats.js?v=12" defer></script>
+  <script src="assets/main.js?v=13" defer></script>
+  <script src="assets/beats.js?v=13" defer></script>
   <script type="module">
     // Load the 3D type case only when motion is allowed and WebGL is there. The page works fully without it.
     const ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && (() => {
       try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
     })();
-    if (ok) import('./assets/type3d.js?v=12').catch(e => console.warn(e));
+    if (ok) import('./assets/type3d.js?v=13').catch(e => console.warn(e));
   </script>
 </body>
 </html>

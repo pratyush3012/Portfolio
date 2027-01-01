@@ -43,7 +43,6 @@
     const ty = $('#btType'); if (ty) ty.textContent = "Trevor Zegras makes a young fan's day";
     const sp = $('.bt-stamp'); if (sp) sp.style.opacity = 1;
     $$('.bt-step').forEach(el => el.classList.add('on'));
-    const rg = $('.bt-ring'); if (rg) rg.style.display = 'none';
   };
   if (reduce || !window.gsap || !window.ScrollTrigger) { finalState(); return; }
   gsap.registerPlugin(ScrollTrigger);
@@ -174,9 +173,17 @@
     pills.forEach((p, i) => tl7.to(p.el, { x: () => p.tx * innerWidth, y: () => p.ty * innerHeight, rotate: p.r, opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' }, 0.05 + i * (0.8 / count)));
     tl7.to('.bt-storm__h1', { opacity: 0, y: -30, duration: 0.2 }, 1.2);
     pills.forEach((p, i) => tl7.to(p.el, { y: () => p.ty * innerHeight + innerHeight * 0.9, rotate: p.r * 3, opacity: 0, duration: 0.45, ease: 'power2.in' }, 1.15 + Math.random() * 0.25));
+    const seen = $('#btSeen'), one = $('.bt-storm__one'), tap = { v: 0 };
+    const paintSeen = () => { const done = tap.v > 0.5; seen.textContent = done ? 'Opened ✓' : 'now'; one.classList.toggle('seen', done); };
+    gsap.set('.bt-tap', { scale: 0, opacity: 0 });
     tl7.from('.bt-storm__one', { opacity: 0, scale: 0.4, duration: 0.3, ease: 'back.out(2)' }, 1.5)
-      .from('.bt-storm__h2', { opacity: 0, y: 30, duration: 0.25 }, 1.7)
+      .to('.bt-tap', { scale: 1, opacity: 1, duration: 0.1 }, 1.72)
+      .to('.bt-storm__one', { scale: 0.95, duration: 0.06 }, 1.8)
+      .to('.bt-storm__one', { scale: 1.04, duration: 0.12, ease: 'back.out(3)' }, 1.86)
+      .to('.bt-tap', { scale: 3.2, opacity: 0, duration: 0.25 }, 1.86)
+      .from('.bt-storm__h2', { opacity: 0, y: 30, duration: 0.25 }, 1.95)
       .to({}, { duration: 0.35 });
+    tl7.eventCallback('onUpdate', () => { tap.v = tl7.time() >= 1.83 ? 1 : 0; paintSeen(); });
   }
 
   /* ---- 8. Brief to launch, sideways ---- */
@@ -190,31 +197,30 @@
       .from('.bt-launch__say', { opacity: 0, y: 24, duration: 0.15 }, 0.85);
   }
 
-  /* ---- 9. Toolkit drum: tool names roll past like a combination lock ---- */
-  const wheel = $('.bt-ring__wheel');
-  if (wheel) {
-    const words = wheel.dataset.words.split('|');
-    wheel.innerHTML = words.map(w => '<span>' + w + '</span>').join('');
-    const spans = $$('span', wheel), step = 360 / spans.length;
-    const place = () => { const f = parseFloat(getComputedStyle(spans[0]).fontSize) || 80; const R = f * 1.12 * spans.length / (2 * Math.PI); spans.forEach((sp, i) => { sp.style.transform = 'rotateX(' + (-i * step) + 'deg) translateZ(' + R.toFixed(1) + 'px) translate(-50%,-50%)'; }); };
-    place(); addEventListener('resize', place);
-    const rot = { x: 0 }; let tilt = 0, tiltT = 0;
-    if (fine) $('.bt-ring').addEventListener('pointermove', e => { tiltT = (e.clientX / innerWidth - 0.5) * 24; });
-    gsap.timeline({ scrollTrigger: { trigger: '.bt-ring', start: 'top top', end: '+=220%', pin: true, scrub: 0.8, anticipatePin: 1 } })
-      .from('.bt-ring__k', { opacity: 0, y: 20, duration: 0.1 }, 0)
-      .fromTo(rot, { x: 0 }, { x: -(360 + step * 3), duration: 1, ease: 'power1.inOut' }, 0);
-    gsap.ticker.add(() => {
-      tilt += (tiltT - tilt) * 0.08;
-      wheel.style.transform = 'rotateY(' + tilt.toFixed(2) + 'deg) rotateX(' + (-rot.x).toFixed(2) + 'deg)';
-      spans.forEach((sp, i) => {
-        let a = ((i * step + rot.x) % 360 + 540) % 360 - 180;
-        const c = Math.cos(a * Math.PI / 180);
-        sp.style.opacity = Math.max(0, 0.12 + 0.88 * c).toFixed(3);
-        sp.classList.toggle('on', Math.abs(a) < step / 2);
-      });
-    });
+  /* ---- 9. Toolkit typed out on a keyboard ---- */
+  const kb = $('#btKeys');
+  if (kb) {
+    const layout = [['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'], ['A', 'CleverTap', 'Netcore', 'Branch', 'L'], ['Z', 'Google Analytics', 'Excel', 'M'], ['Google Sheets', 'Space', 'AI tools']];
+    kb.innerHTML = layout.map(r => '<div class="bt-keys__row">' + r.map(k => '<span class="bt-key' + (k.length > 1 && k !== 'Space' ? ' w' : '') + (k === 'Space' ? ' sp' : '') + '">' + k + '</span>').join('') + '</div>').join('');
+    const order = ['CleverTap', 'Netcore', 'Branch', 'Google Analytics', 'Excel', 'Google Sheets', 'AI tools'];
+    const keyEls = order.map(n => $$('.bt-key', kb).find(k => k.textContent === n));
+    const kt = $('#btKeyType'), log = $('#btKeyLog'), ks = { p: 0 };
+    const fit = () => { kb.style.transform = ''; const s = Math.min(1, innerWidth * 0.96 / kb.offsetWidth); kb.style.setProperty('--kbs', s.toFixed(3)); };
+    fit(); addEventListener('resize', fit);
+    let lastI = -1, lastN = -1;
+    const paintK = () => {
+      const seg = 1 / order.length, i = Math.min(order.length - 1, Math.floor(ks.p / seg)), f = (ks.p - i * seg) / seg;
+      keyEls.forEach((k, idx) => { k.classList.toggle('down', idx === i && f > 0.04 && f < 0.3); k.classList.toggle('used', idx < i || (idx === i && f >= 0.3)); });
+      const name = order[i], n = Math.round(Math.min(1, Math.max(0, (f - 0.04) * 1.7)) * name.length);
+      if (n !== lastN || i !== lastI) { kt.textContent = name.slice(0, n); lastN = n; }
+      if (i !== lastI) { log.textContent = order.slice(0, i).join('  ·  '); lastI = i; }
+    };
+    paintK();
+    gsap.timeline({ scrollTrigger: { trigger: '.bt-keys', start: 'top top', end: '+=300%', pin: true, scrub: 0.5, anticipatePin: 1 } })
+      .from('.bt-keys__deck', { yPercent: 40, opacity: 0, duration: 0.12 }, 0)
+      .to(ks, { p: 0.999, duration: 1, ease: 'none', onUpdate: paintK }, 0.08)
+      .to({}, { duration: 0.1 });
   }
-
 
   /* ---- 11. Buttons lean toward the pointer (desktop) ---- */
   if (fine) $$('.btn').forEach(b => {

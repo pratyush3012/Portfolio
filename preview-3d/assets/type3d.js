@@ -422,14 +422,8 @@ const F = {
 const SCENES = [
   { sel: '.hero', fn: F.cloud, op: 1, opS: 1 },
   { sel: '#typecase', fn: F.word, op: 1, opS: 1, hold: true },
-  { sel: '#ch-about', fn: F.tornado, op: 1, opS: 1, hold: true, big: 1 },
-  { sel: '#about', fn: F.tornado, op: 1, opS: 0.55 },
-  { sel: '#ch-exp', fn: F.clock, op: 1, opS: 1, hold: true, big: 1 },
-  { sel: '#experience', fn: F.clock, op: 1, opS: 0.5 },
-  { sel: '#ch-work', fn: F.gauge, op: 1, opS: 1, hold: true, big: 1 },
-  { sel: '#work', fn: F.gauge, op: 1, opS: 0.55 },
-  { sel: '#ch-skills', fn: F.keys, op: 1, opS: 1, hold: true, big: 1 },
-  { sel: '#skills', fn: F.keys, op: 1, opS: 0.55 },
+  { sel: '#about', fn: F.contact, op: 0, opS: 0, hold: true },
+  { sel: '#skills', fn: F.contact, op: 0, opS: 0, hold: true },
   { sel: '#contact', fn: F.contact, op: 0.42, opS: 0.22 },
 ].map(s => ({ ...s, el: document.querySelector(s.sel), a: 0, a2: 0 })).filter(s => s.el);
 
@@ -608,4 +602,5 @@ new ResizeObserver(() => measure()).observe(document.body);
 
 layout();
 root.classList.add('has3d');
+requestAnimationFrame(() => window.ScrollTrigger && ScrollTrigger.refresh());
 requestAnimationFrame(t => { last = t; frame(t); });
